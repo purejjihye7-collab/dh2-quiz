@@ -81,6 +81,28 @@ h1{font-size:1.22rem;line-height:1.35;margin:0 0 6px;letter-spacing:-.02em}
   padding:7px 11px;font-size:.78rem;font-family:inherit;cursor:pointer
 }
 
+/* submit to judy */
+.submit{margin-top:12px;border-top:1px dashed #e6e1d8;padding-top:11px}
+.submit .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.submit .row label{font-size:.8rem;color:var(--muted)}
+.submit input[type=text]{
+  flex:0 0 auto;width:88px;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;
+  font-family:inherit;font-size:.9rem;color:var(--ink);background:#fff;min-height:42px
+}
+.submit .go{
+  flex:1 1 160px;background:var(--accent);color:#fff;border:none;border-radius:11px;
+  padding:11px 12px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;min-height:42px
+}
+.submit .go:active{background:var(--accent-dark)}
+.submit .go:disabled{opacity:.6}
+.submit .copy{
+  flex:0 0 auto;background:#fff;border:1.5px solid var(--line);color:var(--ink);border-radius:11px;
+  padding:11px 12px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:42px
+}
+.submit .st{margin:8px 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
+.submit .st.ok{color:var(--accent-dark);font-weight:700}
+.submit .st.err{color:var(--wrong);font-weight:700}
+
 /* card */
 .q{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -184,7 +206,7 @@ th{background:#f3f1eb;font-weight:700;white-space:nowrap}
     <h1>동화중 2학년 2학기 기말 예상문제</h1>
     <p class="sub">7과목 128문항 · 객관식만 모았습니다</p>
     <p class="notice">※ 2차 공식 시험범위 공지 전 예상 범위 기준(객관식만)</p>
-    <p class="help">문항 번호는 원문 그대로이고, 서술형 문항은 빠져 있습니다. 답을 고르면 이 기기에 자동 저장됩니다.</p>
+    <p class="help">문항 번호는 원문 그대로이고, 서술형 문항은 빠져 있습니다. 답을 고르면 이 기기에 자동 저장되고, 채점한 뒤 「📤 주디에게 결과 제출」을 누르면 점수와 틀린 문항이 주디에게 전달됩니다.</p>
   </div>
 </header>
 <div class="stickybar">
@@ -272,6 +294,11 @@ th{background:#f3f1eb;font-weight:700;white-space:nowrap}
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
+  function escapeAttr(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   function sectionByKey(k) {
     for (var i = 0; i < sections.length; i++) if (sections[i].dataset.key === k) return sections[i];
     return sections[0];
@@ -286,6 +313,167 @@ th{background:#f3f1eb;font-weight:700;white-space:nowrap}
   }
 
   var CIR = '①②③④⑤';
+
+  /* ── 결과 제출 ─────────────────────────────────────────────
+     로그인이나 비밀키 없이 결과를 보내는 수신 설정.
+     ntfy: 공개 토픽 주소(임의 문자열이 곧 열쇠 역할, 결과는 메시지로 저장)
+     form: Google Form을 새로 쓰게 되면 아래 두 값을 채우면 함께 전송된다. */
+  var COLLECT = {
+    ntfy: 'https://ntfy.sh/dh2quiz-45bc255b9eb8ea02e48ca28a',
+    form: null
+  };
+  var MEMO_KEY = 'dh2-final-memo-v1';
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stamp(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+      pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function memoValue() {
+    var m = '';
+    try { m = localStorage.getItem(MEMO_KEY) || ''; } catch (e) {}
+    return m || '예원';
+  }
+  function saveMemo(v) { try { localStorage.setItem(MEMO_KEY, v); } catch (e) {} }
+
+  function buildResult(memo) {
+    var scoreLines = [], rightLines = [], wrongLines = [], names = [];
+    var answeredAll = 0, rightAll = 0, gradedCount = 0;
+    sections.forEach(function (sec) {
+      var key = sec.dataset.key, name = sec.dataset.name;
+      var qs = sec.querySelectorAll('.q');
+      var answered = 0, right = 0, got = 0, maxPt = 0, rights = [], wrongs = [];
+      for (var i = 0; i < qs.length; i++) {
+        var q = qs[i], no = q.dataset.no;
+        var pts = Number(q.dataset.points) || 0;
+        var ans = Number(q.dataset.ans);
+        maxPt += pts;
+        var picked = state.answers[qid(key, no)];
+        if (picked === undefined) continue;
+        answered++;
+        if (picked === ans) { right++; got += pts; rights.push(no); }
+        else wrongs.push(no + '번(선택 ' + CIR.charAt(picked) + '/정답 ' + CIR.charAt(ans) + ')');
+      }
+      if (!answered) return;
+      names.push(name);
+      answeredAll += answered;
+      rightAll += right;
+      if (state.graded[key]) gradedCount++;
+      scoreLines.push(name + ' ' + right + '/' + qs.length + ' (' + got + '/' + maxPt + '점' +
+        (answered < qs.length ? ' · ' + answered + '문항 응답' : '') + ')');
+      rightLines.push(name + ' ' + (rights.length ? rights.join(',') : '없음'));
+      wrongLines.push(name + ' ' + (wrongs.length ? wrongs.join(', ') : '없음'));
+    });
+    var pct = answeredAll ? Math.round(rightAll / answeredAll * 100) : 0;
+    var scope = '전체 ' + sections.length + '과목 중 ' + names.length + '과목 응답 · ' + gradedCount + '과목 채점';
+    var total = '합계 응답 ' + answeredAll + '문항 중 ' + rightAll + '문항 정답 (' + pct + '%)';
+    var score = scoreLines.join(' · ') || '응답 없음';
+    var rightTxt = rightLines.join(' / ') || '없음';
+    var wrongTxt = wrongLines.join(' / ') || '없음';
+    var text = '[동화중2 웹 시험지 결과]\n' +
+      '응시자: ' + memo + '\n' +
+      '범위: ' + scope + '\n' +
+      '점수: ' + score + '\n' +
+      '맞힌 문항: ' + rightTxt + '\n' +
+      '틀린 문항: ' + wrongTxt + '\n' +
+      total + '\n' +
+      '보낸 시각: ' + stamp();
+    return {
+      v: 1, kind: 'dh2-quiz-result', memo: memo, scope: scope, score: score,
+      right: rightTxt, wrong: wrongTxt, total: total,
+      answered: answeredAll, correct: rightAll, subjects: names.length, graded: gradedCount,
+      sent: stamp(), text: text
+    };
+  }
+
+  function setStatus(el, msg, cls) {
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'st' + (cls ? ' ' + cls : '');
+  }
+
+  function postNtfy(res) {
+    return fetch(COLLECT.ntfy, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(res)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('ntfy ' + r.status);
+      return true;
+    });
+  }
+
+  function postForm(res) {
+    var e = COLLECT.form.entries || {};
+    var fd = new FormData();
+    fd.append(e.memo || 'entry.0', res.memo);
+    fd.append(e.scope || 'entry.1', res.scope);
+    fd.append(e.score || 'entry.2', res.score + ' | ' + res.total);
+    fd.append(e.wrong || 'entry.3', res.wrong);
+    if (e.right) fd.append(e.right, res.right);
+    return fetch(COLLECT.form.action, { method: 'POST', mode: 'no-cors', body: fd });
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text, statusEl) {
+    var done = function () { setStatus(statusEl, '복사했어요. 주디에게 붙여넣어 보내 주세요.', 'ok'); };
+    var fail = function () { setStatus(statusEl, '복사가 안 됐어요. 결과를 길게 눌러 직접 복사해 주세요.', 'err'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : fail(); });
+    } else {
+      legacyCopy(text) ? done() : fail();
+    }
+  }
+
+  function submitResult(statusEl, btn, memo) {
+    var res = buildResult(memo || '예원');
+    if (!res.answered) {
+      setStatus(statusEl, '먼저 답을 골라 주세요.', 'err');
+      return;
+    }
+    var jobs = [];
+    if (COLLECT.ntfy) jobs.push(postNtfy(res));
+    if (COLLECT.form) jobs.push(postForm(res));
+    if (!jobs.length) {
+      setStatus(statusEl, '제출 경로가 아직 없어요. 「📋 결과 복사」로 보내 주세요.', 'err');
+      return;
+    }
+    btn.disabled = true;
+    setStatus(statusEl, '보내는 중…', '');
+    Promise.all(jobs.map(function (p) {
+      return p.then(function () { return true; }, function () { return false; });
+    })).then(function (rs) {
+      btn.disabled = false;
+      if (rs.indexOf(false) === -1) {
+        state.lastSubmit = Date.now();
+        save();
+        setStatus(statusEl, '제출 완료! 주디가 결과를 받아볼 수 있어요. (' + stamp() + ')', 'ok');
+        toast('제출 완료! 주디에게 보냈어요.');
+      } else {
+        setStatus(statusEl, '전송이 안 됐어요. 「📋 결과 복사」로 보내 주세요.', 'err');
+      }
+    }, function () {
+      btn.disabled = false;
+      setStatus(statusEl, '전송이 안 됐어요. 「📋 결과 복사」로 보내 주세요.', 'err');
+    });
+  }
 
   function paintQuestion(sec, q) {
     var key = sec.dataset.key, no = q.dataset.no;
@@ -398,8 +586,28 @@ th{background:#f3f1eb;font-weight:700;white-space:nowrap}
       '<div class="acts">' +
       '<button type="button" class="mini" id="toWrong">틀린 문항만 보기</button>' +
       '<button type="button" class="mini" id="toTop">맨 위로</button>' +
+      '</div>' +
+      '<div class="submit">' +
+      '<div class="row">' +
+      '<label for="memoInput">응시자</label>' +
+      '<input type="text" id="memoInput" maxlength="12" autocomplete="off" value="' + escapeAttr(memoValue()) + '">' +
+      '<button type="button" class="go" id="submitBtn">📤 주디에게 결과 제출</button>' +
+      '<button type="button" class="copy" id="copyBtn">📋 결과 복사</button>' +
+      '</div>' +
+      '<p class="st" id="submitStatus">채점한 결과(점수·틀린 문항)를 주디에게 보냅니다.</p>' +
       '</div>';
     summaryEl.appendChild(box);
+    var memoIn = box.querySelector('#memoInput');
+    var statusEl = box.querySelector('#submitStatus');
+    if (memoIn) memoIn.addEventListener('input', function () { saveMemo(memoIn.value.trim()); });
+    var submitBtnEl = box.querySelector('#submitBtn');
+    if (submitBtnEl) submitBtnEl.addEventListener('click', function () {
+      submitResult(statusEl, submitBtnEl, memoIn ? (memoIn.value.trim() || '예원') : '예원');
+    });
+    var copyBtnEl = box.querySelector('#copyBtn');
+    if (copyBtnEl) copyBtnEl.addEventListener('click', function () {
+      copyText(buildResult(memoIn ? (memoIn.value.trim() || '예원') : '예원').text, statusEl);
+    });
     var tw = box.querySelector('#toWrong');
     if (wrongNos.length && tw) {
       tw.addEventListener('click', function () {
