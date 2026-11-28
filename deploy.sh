@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 동화중2 객관식 웹 시험지를 GitHub Pages로 배포한다.
+# 객관식 웹 시험지(동화중2 루트 index.html, 가운중1 gaun1/index.html)를 GitHub Pages로 배포한다.
 # 사용법: bash dh2-quiz-site/deploy.sh [repo이름]   (기본값: dh2-quiz)
 #
 # 배포 구조 (2026-11-28 확인):
@@ -27,7 +27,7 @@ git init -q 2>/dev/null
 git branch -M main 2>/dev/null
 git add -A
 git -c user.name="$OWNER" -c user.email="$OWNER@users.noreply.github.com" \
-    commit -q -m "동화중2 기말 예상문제 객관식 웹 시험지" || echo "   (커밋할 변경 없음)"
+    commit -q -m "객관식 웹 시험지 (동화중2 · 가운중1)" || echo "   (커밋할 변경 없음)"
 
 echo "== 3) 푸시 (main + gh-pages, 같은 커밋)"
 git remote remove origin 2>/dev/null
