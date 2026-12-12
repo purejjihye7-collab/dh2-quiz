@@ -350,8 +350,8 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
   margin:8px 0;padding:8px 10px;border-radius:12px;background:#fff8e6;
   border:2px solid #f1e0ae;border-left:6px solid var(--butter);font-size:.81rem;font-weight:700;color:#775611;line-height:1.55
 }
-.sum .book{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#f2f6ff;border:2px solid #c9d9f0;font-size:.77rem;color:#3b5480;font-weight:700;line-height:1.55}
-.sum .book strong{color:#2f4a78;background:none}
+.book{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#f2f6ff;border:2px solid #c9d9f0;font-size:.77rem;color:#3b5480;font-weight:700;line-height:1.55}
+.book strong{color:#2f4a78;background:none}
 .note-box{
   display:block;margin:12px 0 2px;padding:9px 11px;border-radius:14px;background:#eefbf4;
   border:2px solid #b9e4cd;font-size:.81rem;font-weight:700;color:#21694a;line-height:1.58
@@ -1368,13 +1368,13 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
       if (sub.book) html.push('<div class="book">' + inlineMd(sub.book) + "</div>");
       html.push('<div class="book">단원을 고르면 요점정리가 펼쳐져요.</div>');
       html.push(unitIndexHtml(sub));
-      if (sub.quick) html.push('<div class="note-box"><strong>⚡ 과목 시험 직전 1분 정리</strong><br>' + inlineMd(sub.quick) + "</div>");
+      if (sub.quick) html.push('<div class="note-box"><strong>⚡ 시험 직전 1분 정리 · 과목 전체</strong><br>' + inlineMd(sub.quick) + "</div>");
     } else {
       sheetHeader(sub.cat, " " + shortTitle(sub.cat, unit.title));
       if (sub.book) html.push('<div class="book">' + inlineMd(sub.book) + "</div>");
       if (unit.extra) html.push('<div class="extra-note">체크리스트에는 없는 참고 단원이에요. 시험 범위(교과서 p.56~87)에 들어가는지 확인해 보세요.</div>');
       html.push('<div class="sum">' + mdToHtml(unit.md) + "</div>");
-      if (sub.quick) html.push('<div class="note-box"><strong>⚡ 과목 시험 직전 1분 정리</strong><br>' + inlineMd(sub.quick) + "</div>");
+      if (sub.quick) html.push('<div class="note-box"><strong>⚡ 시험 직전 1분 정리 · 과목 전체</strong><br>' + inlineMd(sub.quick) + "</div>");
       sub.notes.forEach(function (n) { html.push('<div class="book">' + inlineMd(n.icon + " " + n.text) + "</div>"); });
     }
     el.sheetBody.innerHTML = html.join("");
