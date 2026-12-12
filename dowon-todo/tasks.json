@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:14:00+09:00",
+  "updatedAt": "2026-12-12T11:12:00+09:00",
   "tasks": [
     {
       "id": "omega-science-1031",
@@ -81,6 +81,28 @@
       "priority": "normal",
       "due": "2026-12-15",
       "ts": 1797041220000
+    },
+    {
+      "id": "clean-desk-1212",
+      "title": "책상 치우기",
+      "category": "생활",
+      "note": "",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "",
+      "ts": 1797041300001
+    },
+    {
+      "id": "make-bed-1212",
+      "title": "침대 정리",
+      "category": "생활",
+      "note": "",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "",
+      "ts": 1797041300002
     }
   ]
 }
