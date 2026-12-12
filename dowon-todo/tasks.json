@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:12:00+09:00",
+  "updatedAt": "2026-12-12T11:17:00+09:00",
   "tasks": [
     {
       "id": "omega-science-1031",
@@ -89,8 +89,8 @@
       "note": "",
       "addedAt": "2026-12-12",
       "done": false,
-      "priority": "normal",
-      "due": "",
+      "priority": "urgent",
+      "due": "2026-12-12",
       "ts": 1797041300001
     },
     {
@@ -100,8 +100,8 @@
       "note": "",
       "addedAt": "2026-12-12",
       "done": false,
-      "priority": "normal",
-      "due": "",
+      "priority": "urgent",
+      "due": "2026-12-12",
       "ts": 1797041300002
     }
   ]
