@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:35:00+09:00",
+  "updatedAt": "2026-12-12T12:45:00+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -61,7 +61,13 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-14",
-      "ts": 1797041811000
+      "ts": 1797041811000,
+      "links": [
+        {
+          "label": "🎬 강의 영상 (11분)",
+          "url": "https://www.youtube.com/watch?v=_iq0SrFhn4o"
+        }
+      ]
     },
     {
       "id": "kor-total-video",
