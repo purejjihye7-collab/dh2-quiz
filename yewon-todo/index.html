@@ -147,12 +147,12 @@ h1 .n::after{
   background:linear-gradient(180deg,rgba(253,244,249,.97) 60%,rgba(253,244,249,.82));
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)
 }
-.filter-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.filter-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
 .filter-row::-webkit-scrollbar{display:none}
 .fchip{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-family:inherit;cursor:pointer;
   border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);
-  font-size:.8rem;font-weight:900;letter-spacing:-.02em;padding:5px 11px;line-height:1.35;
+  font-size:.8rem;font-weight:900;letter-spacing:-.02em;padding:5px 8px;line-height:1.35;
   box-shadow:2px 2px 0 rgba(74,53,84,.4);transition:transform .1s ease,box-shadow .1s ease,background .15s ease
 }
 .fchip:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,0)}
@@ -291,10 +291,12 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
           <svg class="kid" id="kid" viewBox="0 0 150 166" aria-hidden="true">
             <ellipse cx="75" cy="160" rx="34" ry="4.4" fill="rgba(74,53,84,.12)"/>
             <!-- 귀 -->
-            <path d="M52 44c-4-18-2-30 3-33 6-3 11 8 12 30z" fill="#fff" stroke="#4a3554" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M56 42c-2-12-1-20 2-22 3-2 5 6 6 20z" fill="#ffc2d9" stroke="none"/>
-            <path d="M98 44c4-18 2-30-3-33-6-3-11 8-12 30z" fill="#fff" stroke="#4a3554" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M94 42c2-12 1-20-2-22-3-2-5 6-6 20z" fill="#ffc2d9" stroke="none"/>
+            <g>
+              <ellipse cx="58" cy="28" rx="9.5" ry="27" fill="#fff" stroke="#4a3554" stroke-width="4" transform="rotate(-9 58 50)"/>
+              <ellipse cx="58" cy="31" rx="4.2" ry="17" fill="#ffc2d9" transform="rotate(-9 58 50)"/>
+              <ellipse cx="92" cy="28" rx="9.5" ry="27" fill="#fff" stroke="#4a3554" stroke-width="4" transform="rotate(9 92 50)"/>
+              <ellipse cx="92" cy="31" rx="4.2" ry="17" fill="#ffc2d9" transform="rotate(9 92 50)"/>
+            </g>
             <!-- 몸통 -->
             <path d="M49 156c0-24 12-37 26-37s26 13 26 37z" fill="#fdf7ff" stroke="#4a3554" stroke-width="4" stroke-linejoin="round"/>
             <path d="M64 156c0-13 5-20 11-20s11 7 11 20z" fill="#fff6ea" stroke="#4a3554" stroke-width="3" stroke-linejoin="round"/>
@@ -305,12 +307,12 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
             <path d="M97 132c8 5 12 12 12 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
             <!-- 얼굴 -->
             <ellipse cx="75" cy="80" rx="38" ry="35" fill="#fff" stroke="#4a3554" stroke-width="4"/>
-            <!-- 앞머리 리본 -->
-            <path d="M40 55c0-14 16-22 35-22s35 8 35 22c-12 6-23 8-35 8s-23-2-35-8z" fill="#fff4fa" stroke="#4a3554" stroke-width="3.6" stroke-linejoin="round"/>
-            <g transform="rotate(-12 108 46)">
-              <path d="M108 46c-9-9-18-8-18 1 0 8 11 9 18 3z" fill="#c9a4e6" stroke="#4a3554" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M108 46c9-9 18-8 18 1 0 8-11 9-18 3z" fill="#c9a4e6" stroke="#4a3554" stroke-width="3" stroke-linejoin="round"/>
-              <circle cx="108" cy="49" r="3.4" fill="#ffe9a8" stroke="#4a3554" stroke-width="2.4"/>
+            <!-- 앞머리 -->
+            <path d="M69 48q7-8 15-2" fill="none" stroke="#4a3554" stroke-width="3.4" stroke-linecap="round"/>
+            <g transform="rotate(-16 104 52)">
+              <path d="M104 52c-9-8-17-7-17 1 0 7 10 8 17 2z" fill="#c9a4e6" stroke="#4a3554" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M104 52c9-8 17-7 17 1 0 7-10 8-17 2z" fill="#c9a4e6" stroke="#4a3554" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="104" cy="54" r="3.2" fill="#ffe9a8" stroke="#4a3554" stroke-width="2.4"/>
             </g>
             <!-- 평소 표정 -->
             <g class="face-normal">
