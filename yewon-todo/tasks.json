@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:20:35+09:00",
+  "updatedAt": "2026-12-12T13:04:31+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -155,6 +155,10 @@
         {
           "label": "🎬 7과 본문 해설 (35분)",
           "url": "https://www.youtube.com/watch?v=KvUNpGzJ03k"
+        },
+        {
+          "label": "🎬 7과 문법 가주어·진주어 & call AB (26분)",
+          "url": "https://www.youtube.com/watch?v=EaI_B8-yMy4"
         }
       ]
     },
@@ -180,6 +184,10 @@
         {
           "label": "🎬 8과 문법 -thing+형용사 (13분)",
           "url": "https://www.youtube.com/watch?v=oFpksq11bOs"
+        },
+        {
+          "label": "🎬 8과 문법 현재완료 & -thing+형용사 (25분)",
+          "url": "https://www.youtube.com/watch?v=IK3ePXEQaA4"
         }
       ]
     },
