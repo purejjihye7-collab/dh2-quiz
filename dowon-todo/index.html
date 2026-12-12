@@ -190,6 +190,23 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .item.done .chip{opacity:.68}
 .item.done .note{color:#b3a08c}
 
+/* ---------- 링크 버튼 (보강 영상 보러가기) ---------- */
+.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.linkbtn{
+  display:inline-flex;align-items:center;gap:4px;font-family:inherit;
+  font-size:.78rem;font-weight:900;line-height:1.35;text-decoration:none;color:var(--ink);
+  background:#e7f2fa;border:2.5px solid var(--ink);border-radius:999px;padding:5px 11px 5px 10px;
+  box-shadow:2.5px 2.5px 0 rgba(59,42,30,.75);cursor:pointer;word-break:keep-all;
+  transition:transform .1s ease,box-shadow .1s ease,background .15s ease
+}
+.linkbtn::after{content:"↗";font-size:.7rem;opacity:.55;margin-left:1px}
+.linkbtn:hover{background:#d8ebf8}
+.linkbtn:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.linkbtn:focus-visible{outline:none;box-shadow:0 0 0 3px #ffe9a3,2.5px 2.5px 0 rgba(59,42,30,.75)}
+.linkbtn.alt{background:#ffe9f1}
+.linkbtn.alt:hover{background:#ffdbe8}
+.item.done .links{opacity:.62}
+
 /* just-completed */
 .item.fresh{outline:3px solid var(--sun);outline-offset:2px}
 .fresh-tag{
@@ -475,6 +492,25 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
       meta.appendChild(note);
     }
     body.appendChild(meta);
+
+    // 선택적 links: [{label, url}] → 카드 안쪽 하단의 만화풍 버튼 (카드 체크는 건드리지 않음)
+    if (Array.isArray(task.links) && task.links.length) {
+      var links = document.createElement("div");
+      links.className = "links";
+      task.links.forEach(function (lk, i) {
+        if (!lk || !lk.url) return;
+        var a = document.createElement("a");
+        a.className = "linkbtn" + (i % 2 ? " alt" : "");
+        a.href = String(lk.url);
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = lk.label || "링크 열기";
+        a.setAttribute("aria-label", (lk.label || "링크 열기") + " (새 창)");
+        a.addEventListener("click", function (e) { e.stopPropagation(); });
+        links.appendChild(a);
+      });
+      if (links.children.length) body.appendChild(links);
+    }
 
     li.appendChild(chk);
     li.appendChild(body);
@@ -772,7 +808,13 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     return null;
   }
 
+  function insideLinks(e) {
+    var n = e.target;
+    return !!(n && n.closest && n.closest(".links"));
+  }
+
   document.addEventListener("click", function (e) {
+    if (insideLinks(e)) return; // 영상 링크 버튼은 카드 완료 토글과 별개
     var node = itemFromEvent(e);
     if (!node) return;
     toggle(node.getAttribute("data-id"));
@@ -780,6 +822,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    if (insideLinks(e)) return; // 링크에 포커스가 있을 때 Enter/Space는 링크만
     var node = itemFromEvent(e);
     if (!node) return;
     e.preventDefault();
