@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:20:00+09:00",
+  "updatedAt": "2026-12-12T12:35:00+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -57,12 +57,6 @@
       "title": "국어 4단원 (2) 현실을 재현하는 매체 자료",
       "category": "국어",
       "note": "12/14(월) 시험",
-      "links": [
-        {
-          "label": "🎬 강의 영상 (1:15:09~)",
-          "url": "https://www.youtube.com/watch?v=Uda22s4eaR4&t=4509s"
-        }
-      ],
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
