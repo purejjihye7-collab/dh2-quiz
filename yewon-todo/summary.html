@@ -533,11 +533,15 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
   /* ---------- 화면 그리기 ---------- */
   function renderOverview(notice) {
-    var total = 0;
-    data.subjects.forEach(function (s) { total += s.units.length; });
+    var total = 0, checkable = 0;
+    data.subjects.forEach(function (s) {
+      total += s.units.length;
+      s.units.forEach(function (u) { if (unitCheckable(u.id)) checkable++; });
+    });
     var meta = progressText(null);
     setHead("", meta, "과목별 요점정리",
-      "동화중 2학년 2학기 기말고사(12/14~16) · 7과목 " + total + "단원",
+      "동화중 2학년 2학기 기말고사(12/14~16) · " + data.subjects.length + "과목 " +
+        (checkable || total) + "단원 요점정리",
       "예원이 시험 요점정리");
     renderCatRow(null);
     renderUnitRow(null, null);
@@ -545,7 +549,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     var html = [];
     if (notice) html.push('<div class="extra-note">' + inlineMd(notice) + "</div>");
     html.push('<div class="book">과목을 누르면 단원 목차가, 단원을 누르면 그 단원 요점정리가 펼쳐져요. ' +
-      '카드에서 연 경우 <b>← 체크리스트</b>로 돌아가면 돼요.</div>');
+      '왼쪽 위 <b>← 체크리스트</b>를 누르면 원래 페이지로 돌아가요.</div>');
     data.subjects.forEach(function (s) {
       html.push('<div class="idx-h"><a href="' + catHref(s.cat) + '">' + inlineMd(s.cat) + "</a> " +
         '<span class="n">' + s.units.length + "단원</span></div>");
@@ -556,7 +560,8 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
   function renderCat(sub, notice) {
     var done = progressText(sub.cat);
-    setHead(sub.cat, done, sub.cat + " 요점정리", sub.units.length + "단원 · 단원을 누르면 요점정리가 펼쳐져요");
+    setHead(sub.cat, done, sub.cat + " 요점정리", sub.units.length + "단원 · 단원을 누르면 요점정리가 펼쳐져요",
+      sub.cat + " 요점정리 · 예원이");
     renderCatRow(sub.cat);
     renderUnitRow(sub, null);
 
@@ -594,7 +599,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
   function renderUnit(f) {
     var sub = f.subject, unit = f.unit;
     setHead(sub.cat, progressText(sub.cat), shortTitle(sub.cat, unit.title), "",
-      shortTitle(sub.cat, unit.title) + " · 예원이 요점정리");
+      shortTitle(sub.cat, unit.title) + " · 예원이");
     renderCatRow(sub.cat);
     renderUnitRow(sub, unit.id);
 
