@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:20:00+09:00",
+  "updatedAt": "2026-12-12T11:10:30+09:00",
   "tasks": [
     {
       "id": "omega-science-1114",
@@ -15,6 +15,17 @@
         { "label": "🎬 part1 보기", "url": "https://youtu.be/_NA19irpl58" },
         { "label": "🎬 part2 보기", "url": "https://youtu.be/ajyzySsrw6s" }
       ]
+    },
+    {
+      "id": "omega-science-1128",
+      "title": "오메가 과학 보강 영상 (11/28 토)",
+      "category": "과학",
+      "note": "영상 링크 대기 중",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "",
+      "ts": 1797001200000
     },
     {
       "id": "omega-science-1205",
