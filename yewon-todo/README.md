@@ -3,7 +3,8 @@
 예원이(동화중 2학년)가 시험 기간에 단원별로 "끝냈음"을 체크하는 페이지. 지혜님이 시키는 일이나 시험범위가 바뀌면 주디가 `tasks.json`을 고쳐 배포한다.
 
 - 주소: https://purejjihye7-collab.github.io/dh2-quiz/yewon-todo/
-- 페이지: `index.html` (단일 파일, 외부 CDN 없음)
+- 페이지: `index.html` (체크리스트, 단일 파일·외부 CDN 없음)
+- 요점정리: `summary.html` (새 창으로 열리는 전용 페이지 · `summaries.json`을 읽는다)
 - 목록: `tasks.json`
 - 동기화용 ntfy 토픽: `yewon-todo-b3dc8dd932e4603e` (도원이 `dowon-todo-8e2277803b905c2d`와 별개)
 - 상단 `📝 웹 시험지 풀기` 배지 → https://purejjihye7-collab.github.io/dh2-quiz/
@@ -67,13 +68,17 @@
 
 ## 요점정리 (`summaries.json`)
 
-단원 카드의 `📖 요점정리` 버튼과 상단 `📖 과목별 요점정리` 버튼이 이 파일을 읽어 바텀시트로 보여 준다.
+단원 카드의 `📖 요점정리` 버튼과 상단 `📖 과목별 요점정리` 버튼이 `summary.html`을 **새 창(새 탭)**으로 연다(팝업 모달 아님 — 패드에서 모달이 터지던 문제 때문에 2026-12-12에 바꿨다).
+
+- `summary.html`은 `summaries.json`(과목·단원·요점정리)과 `tasks.json`(완료 ✓ 표시)을 읽어 그린다.
+- 주소로 바로 열 수도 있다: `summary.html?unit=kor-3-1`(그 단원), `summary.html?cat=국어`(과목 목차), `summary.html`(전체 목차).
+- 위쪽 `← 체크리스트`로 `index.html`로 돌아가고, 과목 칩·단원 칩으로 다른 단원을 바로 골라 볼 수 있다. 단원 끝에는 이전·다음 단원 링크가 있다.
 
 - 출처: `donghwa2/summary/01_kor.md` ~ `07_chi.md` (2026-12-12 기준). 생성 스크립트 `scratch/build_summaries.py`(워크스페이스, 저장소 밖).
 - 구조: `{ updatedAt, subjects: [ { cat, file, book, quick, notes:[{icon,text}], units:[ { id, title, md, extra? } ] } ] }`
-  - `units[].id`는 `tasks.json`의 `id`와 같다. `extra: true`인 단원(`chi-7`·`chi-8`)은 체크리스트에 없는 참고 정리다(카드·필터 수에는 안 들어가고, 요점정리 시트에서만 보인다).
+  - `units[].id`는 `tasks.json`의 `id`와 같다. `extra: true`인 단원(`chi-7`·`chi-8`)은 체크리스트에 없는 참고 정리다(카드·필터 수에는 안 들어가고, `summary.html` 목차에서만 보인다).
   - `md`는 작은 마크다운(`##`/`###` 제목, 표, 목록, `>` 팁 상자, `**굵게**`)이며 페이지가 직접 HTML로 그린다(외부 라이브러리 없음).
-- `tasks.json`에 없는 `id`의 카드(예: `kor-total-video`)에서 📖 버튼을 누르면 그 과목의 단원 목록이 열린 채로 시작한다.
+- `tasks.json`에 없는 `id`의 카드(예: `kor-total-video`)에서 📖 버튼을 누르면 그 id 앞부분으로 과목을 알아내 그 과목의 단원 목록을 연다.
 
 ## 화면 동작
 
@@ -82,7 +87,9 @@
 - 체크할 때마다 토끼 표정이 신난 표정으로 바뀌고 말풍선·이모티콘 스티커·반짝이가 뜬다.
 - 체크/해제는 `localStorage`에 먼저 저장하고 `ntfy.sh`에 `{"type":"toggle","id":...,"done":...,"ts":...}`를 POST 한다(패드↔폰 동기화).
 - 페이지를 열거나 `새로고침`을 누르면 `tasks.json`과 ntfy 기록을 합쳐 최신 상태를 보여 준다.
-- 카드의 `📖 요점정리`·`🎬` 버튼은 카드 완료 토글을 건드리지 않는다. 요점정리 시트에서는 과목 칩·단원 칩으로 갈아타며 쭉 읽을 수 있고, 아래 `✓ 이 단원 공부 완료 체크하기`로 그 자리에서 완료 처리된다(닫기·배경 탭·Esc로 닫힘).
+- 카드의 `📖 요점정리`·`🎬` 버튼은 카드 완료 토글을 건드리지 않는다. `📖`는 `summary.html?unit=<단원>`을 새 창으로 연다(`target="_blank" rel="noopener"`).
+- `summary.html`은 읽기 전용이다(완료 체크는 체크리스트 카드에서 한다). 끝낸 단원은 목차·단원 칩에 `✓`가 붙는다.
+- 상단 `📖 과목별 요점정리`는 지금 고른 과목이 있으면 `summary.html?cat=<과목>`, 없으면 `summary.html`(전체 목차)을 연다.
 
 ## 주의
 

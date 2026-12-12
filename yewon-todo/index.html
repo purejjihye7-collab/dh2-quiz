@@ -111,6 +111,7 @@ h1 .n::after{
 button.hero-tag{font-family:inherit;cursor:pointer;background:var(--butter);color:#6b4b7d}
 button.hero-tag:active{transform:translate(1.5px,1.5px);box-shadow:0 0 0 rgba(0,0,0,0)}
 .hero-tag.sum{background:linear-gradient(150deg,#ffe6f1,#f0e2ff);color:#7d3f6f}
+.hero-tag.sum::after{content:"↗";font-size:.66rem;opacity:.55}
 
 /* ---------- progress ---------- */
 .pcard{
@@ -273,112 +274,7 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .actbtn:focus-visible{outline:none;box-shadow:0 0 0 3px #ffe1ee,2.5px 2.5px 0 rgba(74,53,84,.62)}
 .item.done .actions{opacity:.66}
 
-/* ---------- 요점정리 시트 ---------- */
-.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.sheet-back{position:absolute;inset:0;background:rgba(74,53,84,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:fadeIn .18s ease}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.sum-sheet{
-  position:relative;width:100%;max-width:620px;max-height:93vh;max-height:93dvh;
-  display:flex;flex-direction:column;overflow:hidden;
-  background:linear-gradient(180deg,#fffaf4 0%,#fffbfd 45%,#fdf7ff 100%);
-  border:2.5px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;
-  box-shadow:0 -8px 28px rgba(74,53,84,.28);animation:sheetUp .26s cubic-bezier(.2,.9,.3,1)
-}
-@keyframes sheetUp{from{transform:translateY(26px);opacity:.5}to{transform:translateY(0);opacity:1}}
-.sheet-head{flex:0 0 auto;padding:9px 13px 8px;background:rgba(255,255,255,.78);border-bottom:2px dashed var(--line)}
-.sheet-grip{width:44px;height:5px;border-radius:999px;background:#e6d6ef;margin:0 auto 7px}
-.sheet-top{display:flex;align-items:center;gap:8px}
-.sheet-title{flex:1 1 auto;min-width:0;font-size:.94rem;font-weight:900;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
-.sheet-title .cat{
-  display:inline-block;font-size:.68rem;font-weight:900;color:#a8447a;background:var(--butter);
-  border:1.6px solid rgba(74,53,84,.45);border-radius:8px;padding:0 5px;margin-right:5px;line-height:1.7;vertical-align:1px
-}
-.sheet-x{
-  flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;
-  color:var(--ink);font-size:.95rem;font-weight:900;line-height:1;cursor:pointer;font-family:inherit;
-  box-shadow:2px 2px 0 rgba(74,53,84,.55)
-}
-.sheet-x:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,0)}
-.chiprow{display:flex;gap:6px;overflow-x:auto;padding:9px 1px 1px;scrollbar-width:none}
-.chiprow::-webkit-scrollbar{display:none}
-.chiprow.units{padding-top:6px}
-.tab{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-family:inherit;cursor:pointer;
-  border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);
-  font-size:.78rem;font-weight:900;letter-spacing:-.02em;padding:4px 10px;line-height:1.45;white-space:nowrap;
-  box-shadow:2px 2px 0 rgba(74,53,84,.35);transition:transform .1s ease,box-shadow .1s ease
-}
-.tab:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,0)}
-.tab .n{font-size:.63rem;font-weight:900;opacity:.55}
-.tab[aria-pressed="true"]{background:linear-gradient(150deg,var(--rose),#ecd8fb);box-shadow:2px 2px 0 rgba(74,53,84,.72)}
-.tab.utab{font-size:.74rem;padding:3px 9px;background:#fbf7ff}
-.tab.utab[aria-pressed="true"]{background:linear-gradient(150deg,#fff0f6,#f3e7ff);box-shadow:2px 2px 0 rgba(74,53,84,.6)}
-.sheet-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px 18px}
-.sheet-foot{
-  flex:0 0 auto;display:flex;gap:8px;padding:10px 13px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.86);border-top:2px dashed var(--line)
-}
-.footbtn{
-  flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;
-  font-size:.85rem;font-weight:900;letter-spacing:-.02em;color:var(--ink);background:#fff;
-  border:2.5px solid var(--ink);border-radius:999px;padding:10px 10px;cursor:pointer;line-height:1.35;
-  box-shadow:2.5px 2.5px 0 rgba(74,53,84,.55);transition:transform .1s ease,box-shadow .1s ease
-}
-.footbtn:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,0)}
-.footbtn.primary{flex:2 1 auto;background:linear-gradient(150deg,var(--rose),#e9d5fb)}
-.footbtn.done{flex:2 1 auto;background:linear-gradient(150deg,#cdeede,#e2f7ec);color:#22684a}
-.footbtn[disabled]{opacity:.55;cursor:default;box-shadow:2px 2px 0 rgba(74,53,84,.3)}
-
-/* ---------- 요점정리 본문 ---------- */
-.sum{font-size:.9rem;line-height:1.62;letter-spacing:-.01em;color:#432f4e}
-.sum h3{margin:17px 0 7px;font-size:.95rem;font-weight:900;line-height:1.35;color:#3d2948;word-break:keep-all}
-.sum h3:first-child{margin-top:2px}
-.sum h3::before{content:"✦";color:#d877a9;margin-right:5px;font-size:.78rem;vertical-align:1px}
-.sum h4{margin:12px 0 5px;font-size:.85rem;font-weight:900;color:#7a4a94;word-break:keep-all}
-.sum h4::before{content:"▸";margin-right:4px;color:#c9a4e6}
-.sum p{margin:5px 0;word-break:keep-all}
-.sum ul,.sum ol{margin:5px 0;padding-left:17px}
-.sum ul{list-style:disc}
-.sum ol{list-style:decimal}
-.sum li{margin:3px 0;word-break:keep-all}
-.sum li::marker{color:#c98bb4;font-weight:900}
-.sum ul ul,.sum ul ol,.sum ol ul,.sum ol ol{margin:3px 0 3px}
-.sum strong{font-weight:900;color:#7d2a55;background:linear-gradient(transparent 63%,#ffe3f0 63%);padding:0 1px}
-.sum code{font-family:inherit;font-size:.82rem;background:#f4ecfa;border:1px solid #e3d5ef;border-radius:6px;padding:0 4px}
-.sum .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px -2px 2px;padding:0 2px 3px}
-.sum table{border-collapse:separate;border-spacing:0;width:100%;font-size:.8rem;background:#fff;border:2px solid var(--ink);border-radius:13px;overflow:hidden}
-.sum th{background:linear-gradient(150deg,#fdeaf3,#f1e6ff);font-weight:900;color:#583469;text-align:left;padding:6px 8px;border-bottom:2px solid var(--ink);vertical-align:middle}
-.sum td{padding:6px 8px;border-bottom:1px solid #f0e2f4;vertical-align:top;line-height:1.5}
-.sum tr:last-child td{border-bottom:0}
-.sum tbody tr:nth-child(even) td{background:#fdf8ff}
-.sum .tip{
-  margin:8px 0;padding:8px 10px;border-radius:12px;background:#fff8e6;
-  border:2px solid #f1e0ae;border-left:6px solid var(--butter);font-size:.81rem;font-weight:700;color:#775611;line-height:1.55
-}
-.book{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#f2f6ff;border:2px solid #c9d9f0;font-size:.77rem;color:#3b5480;font-weight:700;line-height:1.55}
-.book strong{color:#2f4a78;background:none}
-.note-box{
-  display:block;margin:12px 0 2px;padding:9px 11px;border-radius:14px;background:#eefbf4;
-  border:2px solid #b9e4cd;font-size:.81rem;font-weight:700;color:#21694a;line-height:1.58
-}
-.note-box strong{color:#14563a}
-.extra-note{
-  margin:0 0 9px;padding:7px 10px;border-radius:12px;background:#fff1f4;border:2px dashed #f3c3d1;
-  font-size:.76rem;font-weight:800;color:#a03f61;line-height:1.5
-}
-.idx-h{display:flex;align-items:center;gap:6px;margin:15px 0 7px;font-size:.9rem;font-weight:900;color:#3d2948}
-.idx-h:first-child{margin-top:1px}
-.idx-h .n{font-size:.66rem;font-weight:900;color:#6f5c7d;background:#f1e7f4;border-radius:999px;padding:0 6px;line-height:1.7}
-.idx-list{display:flex;flex-wrap:wrap;gap:6px}
-.idx-unit{
-  display:inline-flex;align-items:center;gap:4px;font-family:inherit;cursor:pointer;text-align:left;
-  border:2px solid rgba(74,53,84,.75);border-radius:10px;background:#fff;color:var(--ink);
-  font-size:.78rem;font-weight:800;padding:5px 9px;line-height:1.4;word-break:keep-all;
-  box-shadow:1.5px 1.5px 0 rgba(74,53,84,.3)
-}
-.idx-unit:active{transform:translate(1.5px,1.5px);box-shadow:0 0 0 rgba(0,0,0,0)}
-.idx-unit.done{background:#f2fbf6;color:#2c6b4f;border-color:#7cc3a1}
-.idx-unit .u{font-size:.66rem;opacity:.55}
+/* 요점정리는 이제 summary.html 새 창에서 그린다 (팝업/바텀시트 없음) */
 
 /* just-completed */
 .item.fresh{outline:3px solid var(--rose);outline-offset:2px}
@@ -482,7 +378,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
       <div class="hero-tags">
         <span class="hero-tag" id="ddayTag">🎀 기말고사 12/14(월)~16(수)</span>
         <a class="hero-tag sheet" href="https://purejjihye7-collab.github.io/dh2-quiz/" target="_blank" rel="noopener">📝 웹 시험지 풀기</a>
-        <button class="hero-tag sum" id="openSumAll" type="button">📖 과목별 요점정리</button>
+        <a class="hero-tag sum" id="openSumAll" href="summary.html" target="_blank" rel="noopener">📖 과목별 요점정리</a>
       </div>
     </div>
   </header>
@@ -521,26 +417,6 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
   <footer>카드를 콕 누르면 완료 · 다시 누르면 되돌아가요<br>주디가 만든 예원이 전용 체크리스트 🐰</footer>
 </div>
 
-<div class="sheet-wrap hidden" id="sheetWrap">
-  <div class="sheet-back" id="sheetBack"></div>
-  <div class="sum-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-head">
-      <div class="sheet-grip"></div>
-      <div class="sheet-top">
-        <div class="sheet-title" id="sheetTitle">📖 요점정리</div>
-        <button class="sheet-x" id="sheetX" type="button" aria-label="요점정리 닫기">✕</button>
-      </div>
-      <div class="chiprow" id="sheetCats" role="group" aria-label="과목 선택"></div>
-      <div class="chiprow units" id="sheetUnits" role="group" aria-label="단원 선택"></div>
-    </div>
-    <div class="sheet-body" id="sheetBody"></div>
-    <div class="sheet-foot">
-      <button class="footbtn primary" id="sheetCheck" type="button">✓ 이 단원 공부 완료 체크하기</button>
-      <button class="footbtn" id="sheetClose2" type="button">닫기</button>
-    </div>
-  </div>
-</div>
-
 <noscript>이 페이지를 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
 
 <script>
@@ -555,7 +431,6 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
   var LS_TASKS = "yewonTodo.tasks.v1";     // 마지막으로 받은 tasks.json (오프라인 대비)
   var LS_FILTER = "yewonTodo.filter.v1";   // 마지막으로 고른 과목
   var SUMMARIES_URL = "summaries.json";
-  var LS_SHEET = "yewonTodo.sheet.v1";     // 마지막으로 본 요점정리 단원 id
 
   var CATS = ["전체", "국어", "수학", "영어", "과학", "역사", "도덕", "중국어"];
   var EXAM_START = "2026-12-14";
@@ -599,16 +474,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     bubbleText: document.getElementById("bubbleText"),
     kid: document.getElementById("kid"),
     ddayTag: document.getElementById("ddayTag"),
-    openSumAll: document.getElementById("openSumAll"),
-    sheetWrap: document.getElementById("sheetWrap"),
-    sheetBack: document.getElementById("sheetBack"),
-    sheetX: document.getElementById("sheetX"),
-    sheetTitle: document.getElementById("sheetTitle"),
-    sheetCats: document.getElementById("sheetCats"),
-    sheetUnits: document.getElementById("sheetUnits"),
-    sheetBody: document.getElementById("sheetBody"),
-    sheetCheck: document.getElementById("sheetCheck"),
-    sheetClose2: document.getElementById("sheetClose2")
+    openSumAll: document.getElementById("openSumAll")
   };
 
   /* ---------- storage ---------- */
@@ -780,16 +646,15 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     var acts = document.createElement("div");
     acts.className = "actions";
 
-    var sumBtn = document.createElement("button");
-    sumBtn.type = "button";
-    sumBtn.className = "actbtn summary";
-    sumBtn.textContent = "📖 요점정리";
-    sumBtn.setAttribute("aria-label", (task.title || "이 단원") + " 요점정리 보기");
-    sumBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      openSheet({ unitId: task.summaryId || task.id, cat: task.category });
-    });
-    acts.appendChild(sumBtn);
+    // 요점정리는 팝업 대신 새 창(새 탭)의 summary.html로 연다 — 패드에서 모달 오류가 없다
+    var sumLink = document.createElement("a");
+    sumLink.className = "actbtn summary";
+    sumLink.href = "summary.html?unit=" + encodeURIComponent(task.summaryId || task.id);
+    sumLink.target = "_blank";
+    sumLink.rel = "noopener";
+    sumLink.textContent = "📖 요점정리";
+    sumLink.setAttribute("aria-label", (task.title || "이 단원") + " 요점정리 보기 (새 창)");
+    acts.appendChild(sumLink);
 
     if (Array.isArray(task.links) && task.links.length) {
       task.links.forEach(function (lk, i) {
@@ -856,12 +721,15 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
       }
     }
     renderFilters();
+    updateSumLink();
+  }
 
-    // 요점정리 시트가 열려 있으면 체크 상태(✓)도 같이 맞춘다
-    if (sumData && !el.sheetWrap.classList.contains("hidden") && el.sheetBody.children.length) {
-      var cur = findUnit(sheet.unit);
-      renderSheet(cur || (sheet.cat && findCat(sheet.cat) ? { cat: sheet.cat, subject: findCat(sheet.cat), unit: null } : { cat: null, subject: null, unit: null }), true);
-    }
+  // 상단 '📖 과목별 요점정리' 링크: 지금 고른 과목을 새 창에서 연다
+  function updateSumLink() {
+    if (!el.openSumAll) return;
+    el.openSumAll.href = (activeCat === "전체")
+      ? "summary.html"
+      : "summary.html?cat=" + encodeURIComponent(activeCat);
   }
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -1146,343 +1014,6 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     if (document.visibilityState === "visible" && Date.now() - lastPullAt > 20000) refresh();
   });
   window.addEventListener("online", function () { flush(); pull(); });
-
-  /* ---------- 요점정리 (summaries.json) ---------- */
-  var sumData = null;
-  var sumLoading = null;
-  var sheet = { cat: null, unit: null };
-
-  function inlineMd(s) {
-    var t = String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-    t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
-    return t;
-  }
-  function isSepRow(line) {
-    return /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(String(line).trim());
-  }
-  function splitRow(line) {
-    return String(line).trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
-  }
-  function tableHtml(rows) {
-    var head = rows[0];
-    var h = '<div class="tbl"><table><thead><tr>';
-    head.forEach(function (c) { h += "<th>" + inlineMd(c) + "</th>"; });
-    h += "</tr></thead><tbody>";
-    rows.slice(1).forEach(function (r) {
-      h += "<tr>";
-      for (var i = 0; i < head.length; i++) h += "<td>" + inlineMd(r[i] === undefined ? "" : r[i]) + "</td>";
-      h += "</tr>";
-    });
-    return h + "</tbody></table></div>";
-  }
-
-  // 작은 마크다운 → HTML (##/###, 표, 목록, > 팁, **굵게**)
-  function mdToHtml(md) {
-    var lines = String(md || "").split(/\r?\n/);
-    var out = [];
-    var stack = [];
-
-    function closeLists() {
-      while (stack.length) {
-        var s = stack.pop();
-        if (s.liOpen) out.push("</li>");
-        out.push("</" + s.type + ">");
-      }
-    }
-    function listItem(type, indent, text) {
-      while (stack.length && stack[stack.length - 1].indent > indent) {
-        var top = stack.pop();
-        if (top.liOpen) out.push("</li>");
-        out.push("</" + top.type + ">");
-      }
-      if (stack.length && stack[stack.length - 1].indent === indent) {
-        var same = stack[stack.length - 1];
-        if (same.type !== type) {
-          if (same.liOpen) out.push("</li>");
-          out.push("</" + same.type + ">");
-          stack.pop();
-        } else if (same.liOpen) {
-          out.push("</li>");
-        }
-      }
-      if (!stack.length || stack[stack.length - 1].indent < indent) {
-        out.push("<" + type + ">");
-        stack.push({ type: type, indent: indent, liOpen: false });
-      }
-      var cur = stack[stack.length - 1];
-      out.push("<li>");
-      cur.liOpen = true;
-      out.push(inlineMd(text));
-    }
-
-    for (var i = 0; i < lines.length; i++) {
-      var line = lines[i], m;
-      if (!line.trim()) { closeLists(); continue; }
-      if ((m = /^(#{2,3})\s+(.*)$/.exec(line))) {
-        closeLists();
-        out.push((m[1] === "##" ? "<h3>" : "<h4>") + inlineMd(m[2]) + (m[1] === "##" ? "</h3>" : "</h4>"));
-        continue;
-      }
-      if (/^\s*\|/.test(line)) {
-        var rows = [], j = i;
-        while (j < lines.length && /^\s*\|/.test(lines[j])) {
-          if (!isSepRow(lines[j])) rows.push(splitRow(lines[j]));
-          j++;
-        }
-        closeLists();
-        if (rows.length) out.push(tableHtml(rows));
-        i = j - 1;
-        continue;
-      }
-      if ((m = /^(\s*)[-*]\s+(.*)$/.exec(line))) { listItem("ul", m[1].length, m[2]); continue; }
-      if ((m = /^(\s*)\d+\.\s+(.*)$/.exec(line))) { listItem("ol", m[1].length, m[2]); continue; }
-      if ((m = /^>\s?(.*)$/.exec(line))) { closeLists(); out.push('<div class="tip">' + inlineMd(m[1]) + "</div>"); continue; }
-      if (/^\s{2,}\S/.test(line) && stack.length && stack[stack.length - 1].liOpen) {
-        out.push("<br>" + inlineMd(line.trim()));
-        continue;
-      }
-      closeLists();
-      out.push("<p>" + inlineMd(line.trim()) + "</p>");
-    }
-    closeLists();
-    return out.join("\n");
-  }
-
-  function taskById(id) {
-    for (var i = 0; i < tasks.length; i++) if (tasks[i].id === id) return tasks[i];
-    return null;
-  }
-  // 요점정리 단원(summaries.json) → 체크리스트 카드 매칭 (분리된 카드는 summaryId로 묶는다)
-  function tasksForSummary(unitId) {
-    var out = [];
-    for (var i = 0; i < tasks.length; i++) {
-      if (String(tasks[i].summaryId || tasks[i].id) === String(unitId)) out.push(tasks[i]);
-    }
-    return out;
-  }
-  function taskForUnit(unitId) {
-    var c = tasksForSummary(unitId);
-    return c.length === 1 ? c[0] : null;
-  }
-  function unitDone(unitId) {
-    var c = tasksForSummary(unitId);
-    if (!c.length) return false;
-    for (var i = 0; i < c.length; i++) if (!resolve(c[i]).done) return false;
-    return true;
-  }
-  function findUnit(id) {
-    if (!sumData || !id) return null;
-    for (var i = 0; i < sumData.subjects.length; i++) {
-      var s = sumData.subjects[i];
-      for (var j = 0; j < s.units.length; j++) {
-        if (s.units[j].id === id) return { cat: s.cat, subject: s, unit: s.units[j] };
-      }
-    }
-    return null;
-  }
-  function findCat(name) {
-    if (!sumData || !name) return null;
-    for (var i = 0; i < sumData.subjects.length; i++) if (sumData.subjects[i].cat === name) return sumData.subjects[i];
-    return null;
-  }
-  function firstUnit(sub) {
-    return (sub && sub.units.length) ? { cat: sub.cat, subject: sub, unit: sub.units[0] } : null;
-  }
-  function shortTitle(cat, title) {
-    return String(title || "").replace(new RegExp("^" + cat + "\\s*"), "");
-  }
-
-  function loadSummaries() {
-    if (sumData) return Promise.resolve(sumData);
-    if (sumLoading) return sumLoading;
-    sumLoading = fetch(SUMMARIES_URL + "?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("summaries " + r.status); return r.json(); })
-      .then(function (d) {
-        if (!d || !Array.isArray(d.subjects)) throw new Error("bad summaries.json");
-        sumData = d;
-        return d;
-      })
-      .catch(function () { sumLoading = null; return null; });
-    return sumLoading;
-  }
-
-  function sheetHeader(cat, label) {
-    el.sheetTitle.textContent = "";
-    if (cat) {
-      var tag = document.createElement("span");
-      tag.className = "cat";
-      tag.textContent = cat;
-      el.sheetTitle.appendChild(tag);
-    }
-    el.sheetTitle.appendChild(document.createTextNode(label));
-  }
-
-  function catChips(activeCat) {
-    el.sheetCats.textContent = "";
-    sumData.subjects.forEach(function (sub) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "tab";
-      b.setAttribute("aria-pressed", sub.cat === activeCat ? "true" : "false");
-      b.textContent = sub.cat;
-      var n = document.createElement("span");
-      n.className = "n";
-      n.textContent = String(sub.units.length);
-      b.appendChild(n);
-      b.addEventListener("click", function () { renderSheet(firstUnit(sub) || { cat: sub.cat, subject: sub, unit: null }, false); });
-      el.sheetCats.appendChild(b);
-    });
-  }
-
-  function unitChips(sub, activeUnitId) {
-    el.sheetUnits.textContent = "";
-    if (!sub) return;
-    sub.units.forEach(function (u) {
-      var isDone = unitDone(u.id);
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "tab utab";
-      b.setAttribute("aria-pressed", u.id === activeUnitId ? "true" : "false");
-      b.textContent = (isDone ? "✓ " : "") + shortTitle(sub.cat, u.title) + (u.extra ? " · 참고" : "");
-      b.addEventListener("click", function () { renderSheet({ cat: sub.cat, subject: sub, unit: u }, false); });
-      el.sheetUnits.appendChild(b);
-    });
-    var active = el.sheetUnits.querySelector('[aria-pressed="true"]');
-    if (active && active.scrollIntoView) {
-      try { active.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
-    }
-  }
-
-  function unitIndexHtml(sub) {
-    var items = sub.units.map(function (x) {
-      var isDone = unitDone(x.id);
-      return '<button type="button" class="idx-unit' + (isDone ? " done" : "") + '" data-sum="' + x.id + '">' +
-        (isDone ? "✓ " : "") + inlineMd(shortTitle(sub.cat, x.title)) +
-        (x.extra ? ' <span class="u">참고</span>' : "") + "</button>";
-    });
-    return '<div class="idx-list">' + items.join("") + "</div>";
-  }
-
-  function renderSheet(target, keepScroll) {
-    if (!sumData) return;
-    var scroll = keepScroll ? el.sheetBody.scrollTop : 0;
-    var sub = target && target.subject;
-    var unit = target && target.unit;
-
-    sheet.cat = sub ? sub.cat : null;
-    sheet.unit = unit ? unit.id : null;
-    if (unit) writeJSON(LS_SHEET, unit.id);
-
-    catChips(sheet.cat);
-    unitChips(sub, sheet.unit);
-
-    var html = [];
-    if (!sub) {
-      sheetHeader(null, " 과목별 요점정리");
-      html.push('<div class="book">동화중 2학년 2학기 기말고사(12/14~16) 7과목 21단원 요점정리예요. 위에서 과목을, 아래에서 단원을 골라 보세요.</div>');
-      sumData.subjects.forEach(function (s) {
-        html.push('<div class="idx-h">' + inlineMd(s.cat) + ' <span class="n">' + s.units.length + "단원</span></div>");
-        html.push(unitIndexHtml(s));
-      });
-    } else if (!unit) {
-      sheetHeader(sub.cat, " 요점정리 한 장");
-      if (sub.book) html.push('<div class="book">' + inlineMd(sub.book) + "</div>");
-      html.push('<div class="book">단원을 고르면 요점정리가 펼쳐져요.</div>');
-      html.push(unitIndexHtml(sub));
-      if (sub.quick) html.push('<div class="note-box"><strong>⚡ 시험 직전 1분 정리 · 과목 전체</strong><br>' + inlineMd(sub.quick) + "</div>");
-    } else {
-      sheetHeader(sub.cat, " " + shortTitle(sub.cat, unit.title));
-      if (sub.book) html.push('<div class="book">' + inlineMd(sub.book) + "</div>");
-      if (unit.extra) html.push('<div class="extra-note">체크리스트에는 없는 참고 단원이에요. 시험 범위(교과서 p.56~87)에 들어가는지 확인해 보세요.</div>');
-      sub.notes.forEach(function (n) { html.push('<div class="book">' + inlineMd(n.icon + " " + n.text) + "</div>"); });
-      html.push('<div class="sum">' + mdToHtml(unit.md) + "</div>");
-      if (sub.quick) html.push('<div class="note-box"><strong>⚡ 시험 직전 1분 정리 · 과목 전체</strong><br>' + inlineMd(sub.quick) + "</div>");
-    }
-    el.sheetBody.innerHTML = html.join("");
-    el.sheetBody.scrollTop = keepScroll ? scroll : 0;
-
-    Array.prototype.forEach.call(el.sheetBody.querySelectorAll("[data-sum]"), function (btn) {
-      btn.addEventListener("click", function () {
-        var found = findUnit(btn.getAttribute("data-sum"));
-        if (found) renderSheet(found, false);
-      });
-    });
-
-    var unitTasks = unit ? tasksForSummary(unit.id) : [];
-    var tk = (unitTasks.length === 1) ? unitTasks[0] : null;
-    if (tk) {
-      var done = resolve(tk).done;
-      el.sheetCheck.disabled = false;
-      el.sheetCheck.className = "footbtn " + (done ? "done" : "primary");
-      el.sheetCheck.textContent = done ? "↩︎ 완료 체크 해제하기" : "✓ 이 단원 공부 완료 체크하기";
-    } else if (unitTasks.length > 1) {
-      el.sheetCheck.disabled = true;
-      el.sheetCheck.className = "footbtn";
-      el.sheetCheck.textContent = "카드 " + unitTasks.length + "장(어휘·본문·문법)에서 각각 체크해요";
-    } else {
-      el.sheetCheck.disabled = true;
-      el.sheetCheck.className = "footbtn";
-      el.sheetCheck.textContent = unit ? "체크리스트에 없는 참고 단원" : "단원을 고르면 체크할 수 있어요";
-    }
-  }
-
-  function openSheet(opts) {
-    opts = opts || {};
-    el.sheetWrap.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-
-    function paintInitial() {
-      var found = opts.unitId ? findUnit(opts.unitId) : null;
-      var sub = null, target = null;
-      if (found) target = found;
-      if (!target && opts.cat) sub = findCat(opts.cat);
-      if (!target && sub) target = (opts.overview || opts.unitId) ? { cat: sub.cat, subject: sub, unit: null } : firstUnit(sub);
-      if (!target && opts.overview) target = { cat: null, subject: null, unit: null };
-      if (!target) target = findUnit(readJSON(LS_SHEET, null)) || firstUnit(sumData.subjects[0]);
-      renderSheet(target, false);
-      try { el.sheetX.focus({ preventScroll: true }); } catch (e) {}
-    }
-
-    if (sumData) { paintInitial(); return; }
-
-    sheetHeader(null, " 요점정리");
-    el.sheetCats.textContent = "";
-    el.sheetUnits.textContent = "";
-    el.sheetCheck.disabled = true;
-    el.sheetBody.innerHTML = '<p class="note-box">요점정리를 불러오는 중…</p>';
-    loadSummaries().then(function (d) {
-      if (!d) {
-        el.sheetBody.innerHTML = '<p class="note-box">요점정리를 불러오지 못했어요. 새로고침(↻)을 누른 뒤 다시 열어 주세요.</p>';
-        return;
-      }
-      paintInitial();
-    });
-  }
-
-  function closeSheet() {
-    el.sheetWrap.classList.add("hidden");
-    document.body.style.overflow = "";
-  }
-
-  el.openSumAll.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (activeCat === "전체") openSheet({ overview: true });
-    else openSheet({ cat: activeCat });
-  });
-  el.sheetX.addEventListener("click", closeSheet);
-  el.sheetClose2.addEventListener("click", closeSheet);
-  el.sheetBack.addEventListener("click", closeSheet);
-  el.sheetCheck.addEventListener("click", function () {
-    if (!sheet.unit || el.sheetCheck.disabled) return;
-    var tk = taskForUnit(sheet.unit);
-    if (!tk) return;
-    toggle(tk.id); // toggle → render()가 시트의 ✓·버튼도 다시 그린다
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !el.sheetWrap.classList.contains("hidden")) closeSheet();
-  });
 
   /* ---------- 시험 D-day 배지 ---------- */
   function paintDday() {
