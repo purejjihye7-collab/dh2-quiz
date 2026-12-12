@@ -1373,9 +1373,9 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
       sheetHeader(sub.cat, " " + shortTitle(sub.cat, unit.title));
       if (sub.book) html.push('<div class="book">' + inlineMd(sub.book) + "</div>");
       if (unit.extra) html.push('<div class="extra-note">체크리스트에는 없는 참고 단원이에요. 시험 범위(교과서 p.56~87)에 들어가는지 확인해 보세요.</div>');
+      sub.notes.forEach(function (n) { html.push('<div class="book">' + inlineMd(n.icon + " " + n.text) + "</div>"); });
       html.push('<div class="sum">' + mdToHtml(unit.md) + "</div>");
       if (sub.quick) html.push('<div class="note-box"><strong>⚡ 시험 직전 1분 정리 · 과목 전체</strong><br>' + inlineMd(sub.quick) + "</div>");
-      sub.notes.forEach(function (n) { html.push('<div class="book">' + inlineMd(n.icon + " " + n.text) + "</div>"); });
     }
     el.sheetBody.innerHTML = html.join("");
     el.sheetBody.scrollTop = keepScroll ? scroll : 0;
