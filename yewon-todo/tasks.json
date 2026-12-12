@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:04:31+09:00",
+  "updatedAt": "2026-12-12T13:05:35+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -142,20 +142,48 @@
       ]
     },
     {
-      "id": "eng-7",
-      "title": "영어 Lesson 7 (어휘·문법·본문)",
+      "id": "eng-7-vocab",
+      "title": "영어 Lesson 7 - 어휘",
       "category": "영어",
       "note": "12/15(화) 시험",
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
+      "summaryId": "eng-7",
       "ts": 1797041959000,
+      "links": []
+    },
+    {
+      "id": "eng-7-reading",
+      "title": "영어 Lesson 7 - 본문",
+      "category": "영어",
+      "note": "12/15(화) 시험",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-15",
+      "summaryId": "eng-7",
+      "ts": 1797041965000,
       "links": [
         {
           "label": "🎬 7과 본문 해설 (35분)",
           "url": "https://www.youtube.com/watch?v=KvUNpGzJ03k"
-        },
+        }
+      ]
+    },
+    {
+      "id": "eng-7-grammar",
+      "title": "영어 Lesson 7 - 문법",
+      "category": "영어",
+      "note": "12/15(화) 시험",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-15",
+      "summaryId": "eng-7",
+      "ts": 1797041971000,
+      "links": [
         {
           "label": "🎬 7과 문법 가주어·진주어 & call AB (26분)",
           "url": "https://www.youtube.com/watch?v=EaI_B8-yMy4"
@@ -163,19 +191,51 @@
       ]
     },
     {
-      "id": "eng-8",
-      "title": "영어 Lesson 8 (어휘·문법·본문)",
+      "id": "eng-8-vocab",
+      "title": "영어 Lesson 8 - 어휘",
       "category": "영어",
       "note": "12/15(화) 시험",
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
-      "ts": 1797041996000,
+      "summaryId": "eng-8",
+      "ts": 1797041978000,
+      "links": []
+    },
+    {
+      "id": "eng-8-reading",
+      "title": "영어 Lesson 8 - 본문",
+      "category": "영어",
+      "note": "12/15(화) 시험",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-15",
+      "summaryId": "eng-8",
+      "ts": 1797041985000,
       "links": [
         {
           "label": "🎬 8과 본문 전체 해설 (44분)",
           "url": "https://www.youtube.com/watch?v=8NU6tfMOQMw"
+        }
+      ]
+    },
+    {
+      "id": "eng-8-grammar",
+      "title": "영어 Lesson 8 - 문법",
+      "category": "영어",
+      "note": "12/15(화) 시험",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-15",
+      "summaryId": "eng-8",
+      "ts": 1797041996000,
+      "links": [
+        {
+          "label": "🎬 8과 문법 현재완료 & -thing+형용사 (25분)",
+          "url": "https://www.youtube.com/watch?v=IK3ePXEQaA4"
         },
         {
           "label": "🎬 8과 문법 현재완료 (23분)",
@@ -184,10 +244,6 @@
         {
           "label": "🎬 8과 문법 -thing+형용사 (13분)",
           "url": "https://www.youtube.com/watch?v=oFpksq11bOs"
-        },
-        {
-          "label": "🎬 8과 문법 현재완료 & -thing+형용사 (25분)",
-          "url": "https://www.youtube.com/watch?v=IK3ePXEQaA4"
         }
       ]
     },
@@ -376,12 +432,7 @@
       "priority": "normal",
       "due": "2026-12-15",
       "ts": 1797042329000,
-      "links": [
-        {
-          "label": "🎬 환경윤리 4가지 관점 (30분)",
-          "url": "https://www.youtube.com/watch?v=f2jIk9Liw1U"
-        }
-      ]
+      "links": []
     },
     {
       "id": "chi-4",

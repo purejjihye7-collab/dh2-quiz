@@ -27,6 +27,9 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
+/* ---------- 터치(패드·폰) 반응성 ---------- */
+button,a,.item,.fchip,.tab,.hero-tag,.actbtn,.refresh,.footbtn,.sheet-x{touch-action:manipulation}
+.item{-webkit-user-select:none;user-select:none}
 body{
   color:var(--ink);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;
   background-color:var(--paper);
@@ -155,7 +158,8 @@ button.hero-tag:active{transform:translate(1.5px,1.5px);box-shadow:0 0 0 rgba(0,
 .fchip{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-family:inherit;cursor:pointer;
   border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);
-  font-size:.8rem;font-weight:900;letter-spacing:-.02em;padding:5px 8px;line-height:1.35;
+  font-size:.8rem;font-weight:900;letter-spacing:-.02em;padding:5px 10px;line-height:1.35;
+  min-height:36px;
   box-shadow:2px 2px 0 rgba(74,53,84,.4);transition:transform .1s ease,box-shadow .1s ease,background .15s ease
 }
 .fchip:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,0)}
@@ -209,12 +213,12 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 }
 .item.done{background:#fbf6fe}
 .check{
-  flex:0 0 auto;width:28px;height:28px;margin-top:2px;border-radius:10px;
+  flex:0 0 auto;width:32px;height:32px;margin-top:0;border-radius:11px;
   border:2.5px solid var(--ink);background:#fff;position:relative;
   transition:background .18s ease,transform .18s cubic-bezier(.2,1.5,.5,1)
 }
 .check::after{
-  content:"";position:absolute;left:8px;top:4.5px;width:7px;height:12px;
+  content:"";position:absolute;left:9px;top:5.5px;width:8px;height:13px;
   border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) scale(.3);
   opacity:0;transition:opacity .14s ease,transform .2s cubic-bezier(.2,1.5,.5,1)
 }
@@ -253,7 +257,8 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .actbtn{
   display:inline-flex;align-items:center;gap:4px;font-family:inherit;
   font-size:.78rem;font-weight:900;line-height:1.35;text-decoration:none;color:var(--ink);
-  background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 11px 5px 10px;
+  background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px 6px 11px;
+  min-height:36px;
   box-shadow:2.5px 2.5px 0 rgba(74,53,84,.62);cursor:pointer;word-break:keep-all;
   transition:transform .1s ease,box-shadow .1s ease,background .15s ease
 }
@@ -782,7 +787,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     sumBtn.setAttribute("aria-label", (task.title || "이 단원") + " 요점정리 보기");
     sumBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      openSheet({ unitId: task.id, cat: task.category });
+      openSheet({ unitId: task.summaryId || task.id, cat: task.category });
     });
     acts.appendChild(sumBtn);
 
@@ -804,6 +809,13 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
     li.appendChild(chk);
     li.appendChild(body);
+
+    // 패드·태블릿에서도 탭이 확실히 먹도록 카드 자체에 직접 리스너를 붙인다
+    li.addEventListener("click", function (e) {
+      if (insideActions(e)) return; // 요점정리·영상 버튼은 카드 완료 토글과 별개
+      e.preventDefault();
+      toggle(task.id);
+    });
     return li;
   }
 
@@ -1116,15 +1128,8 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
   function insideActions(e) {
     var n = e.target;
-    return !!(n && n.closest && n.closest(".actions"));
+    return !!(n && n.closest && n.closest(".actbtn, a, button"));
   }
-
-  document.addEventListener("click", function (e) {
-    if (insideActions(e)) return; // 요점정리·영상 버튼은 카드 완료 토글과 별개
-    var node = itemFromEvent(e);
-    if (!node) return;
-    toggle(node.getAttribute("data-id"));
-  });
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
@@ -1249,6 +1254,24 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     for (var i = 0; i < tasks.length; i++) if (tasks[i].id === id) return tasks[i];
     return null;
   }
+  // 요점정리 단원(summaries.json) → 체크리스트 카드 매칭 (분리된 카드는 summaryId로 묶는다)
+  function tasksForSummary(unitId) {
+    var out = [];
+    for (var i = 0; i < tasks.length; i++) {
+      if (String(tasks[i].summaryId || tasks[i].id) === String(unitId)) out.push(tasks[i]);
+    }
+    return out;
+  }
+  function taskForUnit(unitId) {
+    var c = tasksForSummary(unitId);
+    return c.length === 1 ? c[0] : null;
+  }
+  function unitDone(unitId) {
+    var c = tasksForSummary(unitId);
+    if (!c.length) return false;
+    for (var i = 0; i < c.length; i++) if (!resolve(c[i]).done) return false;
+    return true;
+  }
   function findUnit(id) {
     if (!sumData || !id) return null;
     for (var i = 0; i < sumData.subjects.length; i++) {
@@ -1317,8 +1340,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     el.sheetUnits.textContent = "";
     if (!sub) return;
     sub.units.forEach(function (u) {
-      var tk = taskById(u.id);
-      var isDone = tk ? resolve(tk).done : false;
+      var isDone = unitDone(u.id);
       var b = document.createElement("button");
       b.type = "button";
       b.className = "tab utab";
@@ -1335,8 +1357,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
   function unitIndexHtml(sub) {
     var items = sub.units.map(function (x) {
-      var tk = taskById(x.id);
-      var isDone = tk ? resolve(tk).done : false;
+      var isDone = unitDone(x.id);
       return '<button type="button" class="idx-unit' + (isDone ? " done" : "") + '" data-sum="' + x.id + '">' +
         (isDone ? "✓ " : "") + inlineMd(shortTitle(sub.cat, x.title)) +
         (x.extra ? ' <span class="u">참고</span>' : "") + "</button>";
@@ -1389,12 +1410,17 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
       });
     });
 
-    var tk = unit ? taskById(unit.id) : null;
+    var unitTasks = unit ? tasksForSummary(unit.id) : [];
+    var tk = (unitTasks.length === 1) ? unitTasks[0] : null;
     if (tk) {
       var done = resolve(tk).done;
       el.sheetCheck.disabled = false;
       el.sheetCheck.className = "footbtn " + (done ? "done" : "primary");
       el.sheetCheck.textContent = done ? "↩︎ 완료 체크 해제하기" : "✓ 이 단원 공부 완료 체크하기";
+    } else if (unitTasks.length > 1) {
+      el.sheetCheck.disabled = true;
+      el.sheetCheck.className = "footbtn";
+      el.sheetCheck.textContent = "카드 " + unitTasks.length + "장(어휘·본문·문법)에서 각각 체크해요";
     } else {
       el.sheetCheck.disabled = true;
       el.sheetCheck.className = "footbtn";
@@ -1450,8 +1476,9 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
   el.sheetBack.addEventListener("click", closeSheet);
   el.sheetCheck.addEventListener("click", function () {
     if (!sheet.unit || el.sheetCheck.disabled) return;
-    if (!taskById(sheet.unit)) return;
-    toggle(sheet.unit); // toggle → render()가 시트의 ✓·버튼도 다시 그린다
+    var tk = taskForUnit(sheet.unit);
+    if (!tk) return;
+    toggle(tk.id); // toggle → render()가 시트의 ✓·버튼도 다시 그린다
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !el.sheetWrap.classList.contains("hidden")) closeSheet();
