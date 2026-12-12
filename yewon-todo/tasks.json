@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:45:00+09:00",
+  "updatedAt": "2026-12-12T11:59:43+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -95,7 +95,17 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-14",
-      "ts": 1797041848000
+      "ts": 1797041848000,
+      "links": [
+        {
+          "label": "🎬 도형의 닮음 개념 (14분)",
+          "url": "https://www.youtube.com/watch?v=7n3jFShRfhk"
+        },
+        {
+          "label": "🎬 닮음 총정리 26:14~ (23분)",
+          "url": "https://www.youtube.com/watch?v=jhElBFuQNOo&t=1574s"
+        }
+      ]
     },
     {
       "id": "mat-7-2",
@@ -106,7 +116,13 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-14",
-      "ts": 1797041885000
+      "ts": 1797041885000,
+      "links": [
+        {
+          "label": "🎬 피타고라스 총정리 49:44~ (11분)",
+          "url": "https://www.youtube.com/watch?v=jhElBFuQNOo&t=2984s"
+        }
+      ]
     },
     {
       "id": "mat-8-1",
@@ -117,7 +133,13 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-14",
-      "ts": 1797041922000
+      "ts": 1797041922000,
+      "links": [
+        {
+          "label": "🎬 경우의 수·확률 1:00:42~ (29분)",
+          "url": "https://www.youtube.com/watch?v=jhElBFuQNOo&t=3642s"
+        }
+      ]
     },
     {
       "id": "eng-7",
@@ -128,7 +150,13 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
-      "ts": 1797041959000
+      "ts": 1797041959000,
+      "links": [
+        {
+          "label": "🎬 7과 본문 해설 (35분)",
+          "url": "https://www.youtube.com/watch?v=KvUNpGzJ03k"
+        }
+      ]
     },
     {
       "id": "eng-8",
@@ -139,7 +167,17 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
-      "ts": 1797041996000
+      "ts": 1797041996000,
+      "links": [
+        {
+          "label": "🎬 8과 본문1 해설 (20분)",
+          "url": "https://www.youtube.com/watch?v=bC6rxiLjslc"
+        },
+        {
+          "label": "🎬 8과 문법 because (7분)",
+          "url": "https://www.youtube.com/watch?v=0ZGurRTbU3s"
+        }
+      ]
     },
     {
       "id": "sci-5",
@@ -148,19 +186,19 @@
       "note": "12/15(화) 시험",
       "links": [
         {
-          "label": "🎬 5-01 광합성(1)",
+          "label": "🎬 5-01 광합성(1) (31분)",
           "url": "https://www.youtube.com/watch?v=EUTaNGXYQQw"
         },
         {
-          "label": "🎬 5-01 광합성(2)",
+          "label": "🎬 5-01 광합성(2) (24분)",
           "url": "https://www.youtube.com/watch?v=1A_FYk-jCdY"
         },
         {
-          "label": "🎬 5-02 식물의 호흡",
+          "label": "🎬 5-02 식물의 호흡 (47분)",
           "url": "https://www.youtube.com/watch?v=kPgso6hcLQU"
         },
         {
-          "label": "🎬 5단원 평가문제",
+          "label": "🎬 5단원 평가문제 (22분)",
           "url": "https://www.youtube.com/watch?v=7Zh2irYEJfw"
         }
       ],
@@ -182,39 +220,39 @@
       "ts": 1797042070000,
       "links": [
         {
-          "label": "🎬 6-01 소화(1)",
+          "label": "🎬 6-01 소화(1) (46분)",
           "url": "https://www.youtube.com/watch?v=yJgAtMrqaEU"
         },
         {
-          "label": "🎬 6-01 소화(2)",
+          "label": "🎬 6-01 소화(2) (32분)",
           "url": "https://www.youtube.com/watch?v=dAsg3GLiXbk"
         },
         {
-          "label": "🎬 6-02 순환(0)",
+          "label": "🎬 6-02 순환(0) (15분)",
           "url": "https://www.youtube.com/watch?v=WaJNTwirkMY"
         },
         {
-          "label": "🎬 6-02 순환(1)",
+          "label": "🎬 6-02 순환(1) (32분)",
           "url": "https://www.youtube.com/watch?v=_YGUNgtHTcc"
         },
         {
-          "label": "🎬 6-02 순환(2)",
+          "label": "🎬 6-02 순환(2) (29분)",
           "url": "https://www.youtube.com/watch?v=pJnO_JbmhMU"
         },
         {
-          "label": "🎬 6-03 호흡(1)",
+          "label": "🎬 6-03 호흡(1) (37분)",
           "url": "https://www.youtube.com/watch?v=M18yldHu9Zg"
         },
         {
-          "label": "🎬 6-03 호흡(2)",
+          "label": "🎬 6-03 호흡(2) (20분)",
           "url": "https://www.youtube.com/watch?v=5klloKnq6HA"
         },
         {
-          "label": "🎬 6-04 배설",
+          "label": "🎬 6-04 배설 (61분)",
           "url": "https://www.youtube.com/watch?v=ugJamEkJB64"
         },
         {
-          "label": "🎬 6단원 평가문제",
+          "label": "🎬 6단원 평가문제 (27분)",
           "url": "https://www.youtube.com/watch?v=fA9Ce1uJzPM"
         }
       ]
@@ -231,19 +269,19 @@
       "ts": 1797042107000,
       "links": [
         {
-          "label": "🎬 8-01 별의 거리(1)",
+          "label": "🎬 8-01 별의 거리(1) (22분)",
           "url": "https://www.youtube.com/watch?v=_AivLCZKM7I"
         },
         {
-          "label": "🎬 8-01 별의 거리(2)",
+          "label": "🎬 8-01 별의 거리(2) (19분)",
           "url": "https://www.youtube.com/watch?v=AiQmtPy67w8"
         },
         {
-          "label": "🎬 8-02 별의 특성(1)",
+          "label": "🎬 8-02 별의 특성(1) (26분)",
           "url": "https://www.youtube.com/watch?v=k3-tSR7Y7_Y"
         },
         {
-          "label": "🎬 8-02 별의 특성(2)",
+          "label": "🎬 8-02 별의 특성(2) (32분)",
           "url": "https://www.youtube.com/watch?v=Et-Jq4IwnRM"
         }
       ]
@@ -257,7 +295,17 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-16",
-      "ts": 1797042144000
+      "ts": 1797042144000,
+      "links": [
+        {
+          "label": "🎬 2차 세계대전 요약 (6분)",
+          "url": "https://www.youtube.com/watch?v=MFgJ_Rr1Gyw"
+        },
+        {
+          "label": "🎬 세계사 전체 흐름 (42분)",
+          "url": "https://www.youtube.com/watch?v=X3Jm3XEgiY8"
+        }
+      ]
     },
     {
       "id": "his-6-2",
@@ -279,7 +327,13 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-16",
-      "ts": 1797042218000
+      "ts": 1797042218000,
+      "links": [
+        {
+          "label": "🎬 세계사 전체 흐름 (42분)",
+          "url": "https://www.youtube.com/watch?v=X3Jm3XEgiY8"
+        }
+      ]
     },
     {
       "id": "mor-3-1",
@@ -301,7 +355,13 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
-      "ts": 1797042292000
+      "ts": 1797042292000,
+      "links": [
+        {
+          "label": "🎬 세계화와 나의 삶 (3분)",
+          "url": "https://www.youtube.com/watch?v=jQUjHRMJ86Q"
+        }
+      ]
     },
     {
       "id": "mor-4",
@@ -312,7 +372,13 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
-      "ts": 1797042329000
+      "ts": 1797042329000,
+      "links": [
+        {
+          "label": "🎬 환경윤리 4가지 관점 (30분)",
+          "url": "https://www.youtube.com/watch?v=f2jIk9Liw1U"
+        }
+      ]
     },
     {
       "id": "chi-4",
