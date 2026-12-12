@@ -1,11 +1,17 @@
 {
-  "updatedAt": "2026-12-12T11:26:32+09:00",
+  "updatedAt": "2026-12-12T12:20:00+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
       "title": "국어 3단원 (1) 피동·인용 표현",
       "category": "국어",
       "note": "12/14(월) 시험",
+      "links": [
+        {
+          "label": "🎬 강의 영상 (11분)",
+          "url": "https://www.youtube.com/watch?v=g6UxsPC5M70"
+        }
+      ],
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
@@ -17,6 +23,12 @@
       "title": "국어 3단원 (2) 갈등을 조정하는 대화",
       "category": "국어",
       "note": "12/14(월) 시험",
+      "links": [
+        {
+          "label": "🎬 강의 영상 (11분)",
+          "url": "https://www.youtube.com/watch?v=96K8jwQCsqs"
+        }
+      ],
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
@@ -28,6 +40,12 @@
       "title": "국어 4단원 (1) 점검하고 조정하며 읽기",
       "category": "국어",
       "note": "12/14(월) 시험",
+      "links": [
+        {
+          "label": "🎬 강의 영상 (11분)",
+          "url": "https://www.youtube.com/watch?v=P2CABRp-P3o"
+        }
+      ],
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
@@ -39,11 +57,34 @@
       "title": "국어 4단원 (2) 현실을 재현하는 매체 자료",
       "category": "국어",
       "note": "12/14(월) 시험",
+      "links": [
+        {
+          "label": "🎬 강의 영상 (1:15:09~)",
+          "url": "https://www.youtube.com/watch?v=Uda22s4eaR4&t=4509s"
+        }
+      ],
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
       "due": "2026-12-14",
       "ts": 1797041811000
+    },
+    {
+      "id": "kor-total-video",
+      "title": "국어 2-2 내신 대비 전체 강의 보기",
+      "category": "국어",
+      "note": "12/14(월) 시험 · 3·4단원 전체 복습",
+      "links": [
+        {
+          "label": "🎬 내신 대비 전체 강의 (86분)",
+          "url": "https://www.youtube.com/watch?v=Uda22s4eaR4"
+        }
+      ],
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-14",
+      "ts": 1797041825000
     },
     {
       "id": "mat-7-1",
@@ -105,6 +146,24 @@
       "title": "과학 Ⅴ. 식물과 에너지",
       "category": "과학",
       "note": "12/15(화) 시험",
+      "links": [
+        {
+          "label": "🎬 5-01 광합성(1)",
+          "url": "https://www.youtube.com/watch?v=EUTaNGXYQQw"
+        },
+        {
+          "label": "🎬 5-01 광합성(2)",
+          "url": "https://www.youtube.com/watch?v=1A_FYk-jCdY"
+        },
+        {
+          "label": "🎬 5-02 식물의 호흡",
+          "url": "https://www.youtube.com/watch?v=kPgso6hcLQU"
+        },
+        {
+          "label": "🎬 5단원 평가문제",
+          "url": "https://www.youtube.com/watch?v=7Zh2irYEJfw"
+        }
+      ],
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
@@ -120,7 +179,45 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
-      "ts": 1797042070000
+      "ts": 1797042070000,
+      "links": [
+        {
+          "label": "🎬 6-01 소화(1)",
+          "url": "https://www.youtube.com/watch?v=yJgAtMrqaEU"
+        },
+        {
+          "label": "🎬 6-01 소화(2)",
+          "url": "https://www.youtube.com/watch?v=dAsg3GLiXbk"
+        },
+        {
+          "label": "🎬 6-02 순환(0)",
+          "url": "https://www.youtube.com/watch?v=WaJNTwirkMY"
+        },
+        {
+          "label": "🎬 6-02 순환(1)",
+          "url": "https://www.youtube.com/watch?v=_YGUNgtHTcc"
+        },
+        {
+          "label": "🎬 6-02 순환(2)",
+          "url": "https://www.youtube.com/watch?v=pJnO_JbmhMU"
+        },
+        {
+          "label": "🎬 6-03 호흡(1)",
+          "url": "https://www.youtube.com/watch?v=M18yldHu9Zg"
+        },
+        {
+          "label": "🎬 6-03 호흡(2)",
+          "url": "https://www.youtube.com/watch?v=5klloKnq6HA"
+        },
+        {
+          "label": "🎬 6-04 배설",
+          "url": "https://www.youtube.com/watch?v=ugJamEkJB64"
+        },
+        {
+          "label": "🎬 6단원 평가문제",
+          "url": "https://www.youtube.com/watch?v=fA9Ce1uJzPM"
+        }
+      ]
     },
     {
       "id": "sci-8",
@@ -131,7 +228,25 @@
       "done": false,
       "priority": "normal",
       "due": "2026-12-15",
-      "ts": 1797042107000
+      "ts": 1797042107000,
+      "links": [
+        {
+          "label": "🎬 8-01 별의 거리(1)",
+          "url": "https://www.youtube.com/watch?v=_AivLCZKM7I"
+        },
+        {
+          "label": "🎬 8-01 별의 거리(2)",
+          "url": "https://www.youtube.com/watch?v=AiQmtPy67w8"
+        },
+        {
+          "label": "🎬 8-02 별의 특성(1)",
+          "url": "https://www.youtube.com/watch?v=k3-tSR7Y7_Y"
+        },
+        {
+          "label": "🎬 8-02 별의 특성(2)",
+          "url": "https://www.youtube.com/watch?v=Et-Jq4IwnRM"
+        }
+      ]
     },
     {
       "id": "his-6-1",
