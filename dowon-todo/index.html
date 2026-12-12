@@ -190,6 +190,15 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .item.done .chip{opacity:.68}
 .item.done .note{color:#b3a08c}
 
+/* just-completed */
+.item.fresh{outline:3px solid var(--sun);outline-offset:2px}
+.fresh-tag{
+  position:absolute;top:-10px;left:10px;background:var(--sun);color:var(--ink);
+  border:2px solid var(--ink);border-radius:9px;font-size:.64rem;font-weight:900;
+  padding:0 6px;line-height:1.6;transform:rotate(-2.5deg);box-shadow:1.5px 1.5px 0 rgba(59,42,30,.55);
+  animation:bp .4s ease
+}
+
 /* sparkles */
 .spark{
   position:absolute;pointer-events:none;font-size:13px;line-height:1;z-index:3;
@@ -598,7 +607,18 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
     if (next) {
       var node = el.doneList.querySelector('[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
-      if (node) sparkle(node);
+      if (node) {
+        sparkle(node);
+        node.classList.add("fresh");
+        var tag = document.createElement("span");
+        tag.className = "fresh-tag";
+        tag.textContent = "방금 완료!";
+        node.appendChild(tag);
+        setTimeout(function () {
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          node.classList.remove("fresh");
+        }, 4000);
+      }
       var left = tasks.filter(function (t) { return !resolve(t).done; }).length;
       cheer(left === 0);
     } else {
