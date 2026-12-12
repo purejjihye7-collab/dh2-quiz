@@ -53,7 +53,7 @@ header.hero{padding:calc(14px + env(safe-area-inset-top)) 0 0}
 .sticker{
   position:absolute;pointer-events:none;font-size:34px;line-height:1;z-index:6;
   filter:drop-shadow(2px 2px 0 rgba(59,42,30,.22));
-  animation:stickerPop 1.15s cubic-bezier(.2,.8,.3,1) forwards
+  animation:stickerPop 1.5s cubic-bezier(.2,.8,.3,1) forwards
 }
 @keyframes stickerPop{
   0%{opacity:0;transform:translateY(8px) scale(.35) rotate(-16deg)}
@@ -537,7 +537,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     s.style.right = (4 + Math.random() * 26) + "px";
     s.style.top = "-16px";
     el.bubbleText.parentNode.appendChild(s);
-    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1250);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1600);
   }
 
   function cheer(allDone) {
@@ -545,13 +545,13 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     void el.kid.offsetWidth;
     el.kid.classList.add("cheer", "happy");
     clearTimeout(happyTimer);
-    happyTimer = setTimeout(function () { el.kid.classList.remove("happy"); }, allDone ? 3200 : 2100);
+    happyTimer = setTimeout(function () { el.kid.classList.remove("happy"); }, allDone ? 3600 : 2600);
 
     say(allDone ? pick(ALLDONE_LINES) : pick(CHEER_LINES));
     sticker();
 
     clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(function () { say(allDone ? pick(ALLDONE_LINES) : "다음 것도 가볍게!"); }, 2300);
+    bubbleTimer = setTimeout(function () { say(allDone ? pick(ALLDONE_LINES) : "다음 것도 가볍게!"); }, 2600);
   }
 
   function sparkle(node) {
