@@ -68,13 +68,13 @@ h1{
 }
 h1 .n{position:relative;display:inline-block;z-index:0}
 h1 .n::after{
-  content:"";position:absolute;left:-3px;right:-3px;bottom:1px;height:13px;z-index:-1;
+  content:"";position:absolute;left:-3px;right:-3px;bottom:0;height:15px;z-index:-1;
   background:var(--sun);border-radius:4px;transform:rotate(-1.2deg)
 }
 .bubble{
   position:relative;display:inline-block;max-width:100%;
   background:#fff;border:2.5px solid var(--ink);border-radius:14px;
-  padding:7px 11px;font-size:.86rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;
+  padding:8px 12px;font-size:.9rem;font-weight:800;line-height:1.3;letter-spacing:-.02em;
   box-shadow:2px 2px 0 rgba(59,42,30,.72)
 }
 .bubble::before{
@@ -268,7 +268,6 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
         <div class="hero-text">
           <h1><span class="n">도원이</span> 할 일</h1>
           <div class="bubble" id="bubble" aria-live="polite"><span id="bubbleText">도원아, 화이팅!</span></div>
-          <div class="hero-tag">👆 콕 누르면 완료!</div>
         </div>
       </div>
     </div>
@@ -288,13 +287,13 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
 
   <main>
     <section id="todoSection">
-      <div class="sec-head"><h2>할 일</h2><span class="cnt" id="todoCount">0</span></div>
+      <div class="sec-head"><h2>✏️ 할 일</h2><span class="cnt" id="todoCount">0</span></div>
       <ul class="list" id="todoList"></ul>
       <p class="empty hidden" id="todoEmpty">할 일을 다 했어요! 🎉</p>
     </section>
 
     <section id="doneSection" class="hidden">
-      <div class="sec-head"><h2>완료한 일</h2><span class="cnt" id="doneCount">0</span></div>
+      <div class="sec-head"><h2>✅ 완료한 일</h2><span class="cnt" id="doneCount">0</span></div>
       <ul class="list" id="doneList"></ul>
     </section>
 
