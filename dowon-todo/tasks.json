@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-12T11:10:00+09:00",
+  "tasks": [
+    {
+      "id": "omega-math-3w",
+      "title": "오메가 수학 학원 보강 영상 보기",
+      "category": "수학",
+      "note": "3주 결석 보강",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "",
+      "ts": 1765505400000
+    },
+    {
+      "id": "omega-science-3w",
+      "title": "오메가 과학 학원 보강 영상 보기",
+      "category": "과학",
+      "note": "3주 결석 보강",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "",
+      "ts": 1765505400000
+    }
+  ]
+}
