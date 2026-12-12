@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:59:43+09:00",
+  "updatedAt": "2026-12-12T12:15:35+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -300,10 +300,6 @@
         {
           "label": "🎬 2차 세계대전 요약 (6분)",
           "url": "https://www.youtube.com/watch?v=MFgJ_Rr1Gyw"
-        },
-        {
-          "label": "🎬 세계사 전체 흐름 (42분)",
-          "url": "https://www.youtube.com/watch?v=X3Jm3XEgiY8"
         }
       ]
     },
@@ -328,12 +324,7 @@
       "priority": "normal",
       "due": "2026-12-16",
       "ts": 1797042218000,
-      "links": [
-        {
-          "label": "🎬 세계사 전체 흐름 (42분)",
-          "url": "https://www.youtube.com/watch?v=X3Jm3XEgiY8"
-        }
-      ]
+      "links": []
     },
     {
       "id": "mor-3-1",
