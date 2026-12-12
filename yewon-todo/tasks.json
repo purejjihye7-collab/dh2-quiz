@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:05:35+09:00",
+  "updatedAt": "2026-12-12T13:07:24+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -169,6 +169,10 @@
         {
           "label": "🎬 7과 본문 해설 (35분)",
           "url": "https://www.youtube.com/watch?v=KvUNpGzJ03k"
+        },
+        {
+          "label": "🎬 7과 본문1 Jay쌤 (10분)",
+          "url": "https://www.youtube.com/watch?v=rvzfNdrR1uo"
         }
       ]
     },
