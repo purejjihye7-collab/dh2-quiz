@@ -530,6 +530,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
   function renderFilters() {
     var list = catList();
     var cats = ["전체"].concat(list);
+    var keepScroll = el.filterRow.scrollLeft;
     el.filterRow.textContent = "";
     cats.forEach(function (c) {
       var rows = tasks.filter(function (t) { return c === "전체" || String(t.category || "") === c; });
@@ -555,6 +556,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
       });
       el.filterRow.appendChild(b);
     });
+    el.filterRow.scrollLeft = keepScroll;
   }
 
   /* ---------- 화면 ---------- */
