@@ -629,7 +629,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     el.barFill.style.width = (all.length ? Math.round(doneAll / all.length * 100) : 0) + "%";
 
     el.todoHead.textContent = (activeCat === "전체") ? "✏️ 남은 단원" : "✏️ " + activeCat + " 남은 단원";
-    el.todoEmpty.classList.toggle("hidden", todo.length > 0);
+    el.todoEmpty.classList.toggle("hidden", todo.length > 0 || all.length === 0);
     if (!todo.length) {
       el.todoEmpty.textContent = (activeCat === "전체")
         ? "단원을 다 끝냈어요! 🎉"
