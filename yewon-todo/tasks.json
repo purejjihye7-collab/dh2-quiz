@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:15:35+09:00",
+  "updatedAt": "2026-12-12T12:19:32+09:00",
   "tasks": [
     {
       "id": "kor-3-1",
@@ -172,10 +172,6 @@
         {
           "label": "🎬 8과 본문1 해설 (20분)",
           "url": "https://www.youtube.com/watch?v=bC6rxiLjslc"
-        },
-        {
-          "label": "🎬 8과 문법 because (7분)",
-          "url": "https://www.youtube.com/watch?v=0ZGurRTbU3s"
         }
       ]
     },
