@@ -22,28 +22,6 @@
       "priority": "normal",
       "due": "",
       "ts": 1765505400000
-    },
-    {
-      "id": "zz-test-urgent",
-      "title": "(테스트) 긴급 항목",
-      "category": "테스트",
-      "note": "정렬 확인용",
-      "addedAt": "2026-12-12",
-      "done": false,
-      "priority": "urgent",
-      "due": "2026-12-13",
-      "ts": 1765505400000
-    },
-    {
-      "id": "zz-test-late",
-      "title": "(테스트) 기한 지난 항목",
-      "category": "테스트",
-      "note": "정렬 확인용",
-      "addedAt": "2026-12-12",
-      "done": false,
-      "priority": "normal",
-      "due": "2026-12-10",
-      "ts": 1765505400000
     }
   ]
 }
