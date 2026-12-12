@@ -1,16 +1,60 @@
 {
-  "updatedAt": "2026-12-12T11:05:05+09:00",
+  "updatedAt": "2026-12-12T11:09:00+09:00",
   "tasks": [
     {
-      "id": "omega-science-3w",
-      "title": "오메가 과학 학원 보강 영상 보기",
+      "id": "omega-science-1128",
+      "title": "오메가 과학 보강 영상 (11/28 토 결석)",
       "category": "과학",
-      "note": "3주 결석 보강",
+      "note": "11/28(토) 결석분",
       "addedAt": "2026-12-12",
       "done": false,
       "priority": "normal",
       "due": "",
       "ts": 1797001200000
+    },
+    {
+      "id": "omega-science-1205",
+      "title": "오메가 과학 보강 영상 (12/5 토 결석)",
+      "category": "과학",
+      "note": "12/5(토) 결석분",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "",
+      "ts": 1797001200001
+    },
+    {
+      "id": "omega-science-1212",
+      "title": "오메가 과학 보강 영상 (12/12 토 결석)",
+      "category": "과학",
+      "note": "12/12(토) 결석분",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "",
+      "ts": 1797001200002
+    },
+    {
+      "id": "woongjin-english-hw-1214",
+      "title": "웅진영어 숙제",
+      "category": "영어",
+      "note": "월·수·금 등원",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-14",
+      "ts": 1797041220000
+    },
+    {
+      "id": "onetop-math-hw-1215",
+      "title": "원탑수학 숙제",
+      "category": "수학",
+      "note": "화·목·토 등원",
+      "addedAt": "2026-12-12",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-15",
+      "ts": 1797041220000
     }
   ]
 }
