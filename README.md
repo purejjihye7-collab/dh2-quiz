@@ -4,7 +4,8 @@
 
 | 시험지 | 주소 | 구성 |
 | --- | --- | --- |
-| 동화중 2학년 2학기 기말 | https://purejjihye7-collab.github.io/dh2-quiz/ | 7과목(국어·수학·영어·과학·역사·도덕·생활중국어) 128문항 |
+| 동화중 2학년 2학기 기말 (1회차) | https://purejjihye7-collab.github.io/dh2-quiz/ | 7과목(국어·수학·영어·과학·역사·도덕·생활중국어) 128문항 |
+| 동화중2 2차 예상문제 (2회차, `dh2-2/index.html`) | https://purejjihye7-collab.github.io/dh2-quiz/dh2-2/ | 7과목 140문항 · 과목별 100점 만점 (12/13 밤에 도덕·과학·영어·생활중국어·역사 5과목 합침) |
 | 가운중 1학년 2학기 기말 (`gaun1/index.html`) | https://purejjihye7-collab.github.io/dh2-quiz/gaun1/ | 6과목(국어·수학·영어·과학·사회·도덕) 107문항 |
 
 두 시험지 모두 선지를 누르면 정답과 해설이 바로 열립니다.
@@ -16,6 +17,14 @@
 - 왜 ntfy인가: 지혜님 구글 저장공간이 100%(15GB/15GB)라 Google Form·시트를 새로 만들 수 없습니다(`forms.create` → 500 backendError, `sheets.create` → 403). 용량이 확보되면 `COLLECT.form` 에 `{action:'...formResponse', entries:{memo:'entry.NNN', ...}}` 를 채우면 폼으로도 함께 전송됩니다(코드는 이미 있음).
 - 토픽 보관은 12시간이라, `scheduled-actions/📊-동화중2-웹-시험지-제출-확인` 작업이 30분마다 새 제출을 확인해 `reports/동화중2-웹-시험지-제출기록.md` 에 남깁니다(공개 저장소 밖). 그 작업을 지우면 결과도 12시간 뒤 사라집니다.
 - 공개 페이지이므로 실명·연락처 같은 개인정보는 넣지 않습니다(응시자 칸도 `예원`처럼 이름만).
+
+## dh2-2 (2회차) 페이지 (2026-12-13)
+
+- `dh2-2/index.html`은 `dh2-2/gen.py`가 만든다(손으로 고치지 말고 gen.py를 고쳐 다시 돌린다).
+- 국어·수학 문항은 gen.py 안(`KOR`·`MAT`), 나머지 5과목 문항은 `work/dh2-2-rest/*.json`(도덕=moral, 과학=science, 영어=english, 생활중국어=chinese, 역사=history)이 원본이다.
+- 탭 순서는 시험 일정 순: 국어·수학(12/14) → 도덕·과학·영어(12/15) → 생활중국어·역사(12/16).
+- 7과목 모두 20문항, 배점 합계 100점(`data-pts`/`data-points` 둘 다 기록), `data-max="100"`. `gen.py`의 `section()`이 문항 수·배점을 검사한다.
+- `localStorage` 키는 1회차와 분리된 `dh2_v2_2cha_state`·`dh2_v2_2cha_memo`.
 
 ## 가운중1 시험지 (2026-11-28 추가)
 
