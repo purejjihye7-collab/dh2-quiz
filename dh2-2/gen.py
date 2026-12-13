@@ -243,11 +243,11 @@ def fig_m6():
           line((0.6, 0), (Q3[0] + 0.8, 0)),
           line(P1, P3), line(Q1, Q3),
           dot(P1), dot(P2), dot(P3), dot(Q1), dot(Q2), dot(Q3),
-          free((1.0, top + 0.55), "l", 0, 0, "middle", 12),
-          free((1.0, P2[1] + 0.55), "m", 0, 0, "middle", 12),
-          free((1.0, 0.55), "n", 0, 0, "middle", 12),
-          free(_mul(_add(P1, P2), 0.5), "4 cm", 13, 4, "start"),
-          free(_mul(_add(P2, P3), 0.5), "6 cm", 13, 4, "start"),
+          free((1.0, top - 0.55), "l", 0, 0, "middle", 12),
+          free((1.0, P2[1] - 0.55), "m", 0, 0, "middle", 12),
+          free((1.0, -0.55), "n", 0, 0, "middle", 12),
+          free(_mul(_add(P1, P2), 0.5), "4 cm", -13, 4, "end"),
+          free(_mul(_add(P2, P3), 0.5), "6 cm", -13, 4, "end"),
           free(_mul(_add(Q1, Q2), 0.5), "6 cm", 13, 4, "start"),
           free(_mul(_add(Q2, Q3), 0.5), "x cm", 13, 4, "start")]
     return render_fig(sh, 12)
