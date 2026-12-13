@@ -1,25 +1,6 @@
 {
-  "updatedAt": "2026-12-13T23:49:17+09:00",
+  "updatedAt": "2026-12-13T23:51:19+09:00",
   "tasks": [
-    {
-      "id": "web-exam-2cha",
-      "title": "웹시험지 2차 (전 과목 100점 만점)",
-      "category": "전 과목",
-      "note": "12/14~16 기말 · 7과목 2회차 140문항",
-      "links": [
-        {
-          "label": "📝 웹시험지 2차 풀기 (7과목)",
-          "url": "https://purejjihye7-collab.github.io/dh2-quiz/dh2-2/"
-        }
-      ],
-      "addedAt": "2026-12-13",
-      "done": false,
-      "priority": "normal",
-      "due": "2026-12-14",
-      "ts": 1797172328115,
-      "summary": false,
-      "pin": true
-    },
     {
       "id": "kor-3-1",
       "title": "국어 3단원 (1) 피동·인용 표현",
