@@ -196,7 +196,7 @@ def fig_m4():
     A = (9, 12)
     assert close(_len(_sub(A, B)), 15) and close(_len(_sub(A, C)), 20) and close(_len(_sub(A, H)), 12)
     assert close(_sub(B, A)[0] * _sub(C, A)[0] + _sub(B, A)[1] * _sub(C, A)[1], 0)
-    sh = [poly([A, B, C]), line(A, H), right(H, A, C),
+    sh = [poly([A, B, C]), line(A, H), right(H, A, B),
           dot(A), dot(B), dot(C), dot(H),
           label(A, "A", 0, -13), label(B, "B", -12, 9, "end"), label(C, "C", 12, 9, "start"),
           label(H, "H", 8, -8, "start"),
@@ -325,7 +325,7 @@ def fig_m14():
           free(_mul(_add(A, B), 0.5), "13 cm", -12, 4, "end", 11),
           free(_mul(_add(A, C), 0.5), "13 cm", 12, 4, "start", 11),
           dim(B, C, "10 cm")]
-    return render_fig(sh, 20)
+    return render_fig(sh, 16)
 
 
 # ─────────────────────────────── 문제 데이터 ───────────────────────────────
@@ -416,7 +416,7 @@ KOR = [
                   "아버지께서 할아버지가 오라고 하셨다."],
          ans=1,
          exp="간접 인용에서는 인용문 안의 높임 표현을 쓰지 않는다. ‘오신다’는 간접 인용에서 ‘온다’가 되므로 ‘할아버지가 온다고 하셨다.’가 옳다. 다만 인용하는 문장의 주어인 아버지는 ‘아버지께서 … 하셨다’로 그대로 높여 쓴다.",
-         tip="직접 인용 ‘오시라고’ → 간접 인용 ‘오라고’처럼, 인용문 안의 높임은 간접 인용에서 없앱니다."),
+         tip="직접 인용 ‘오신다’ → 간접 인용 ‘온다’, ‘오시라고’ → ‘오라고’처럼, 인용문 안의 높임은 간접 인용에서 없앱니다."),
 
     dict(no=9, pts=4, meta="3단원 (2) 갈등을 조정하는 대화 · 갈등의 원인",
          stem="<보기>의 (가)~(다)에 나타난 갈등의 원인을 옳게 연결한 것은?",
