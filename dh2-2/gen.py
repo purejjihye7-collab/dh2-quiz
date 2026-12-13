@@ -1,16 +1,23 @@
 # -*- coding: utf-8 -*-
 """
 동화중 2학년 2학기 2차 예상문제 (2회) 웹 시험지 생성기
-- 국어 20문항(만점 100), 수학 20문항(만점 100)
+- 국어 20문항(만점 100), 수학 20문항(만점 100) + 나머지 5과목(도덕·과학·영어·생활중국어·역사)
+  → 7과목 140문항, 과목별 만점 100점
 - 수학 도형은 실제 수학 좌표로 계산해 인라인 SVG로 그린다(표시한 길이·비율이 픽셀과 일치)
+- 나머지 5과목 문항은 work/dh2-2-rest/*.json 에서 읽어 온다(그 폴더의 JSON이 원본).
 - CSS/동작(JS)은 dh2-quiz-site/gaun1-2/index.html 구조를 그대로 쓰고 값만 바꾼다.
 """
+import datetime
+import json
 import math
 import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, "..", "gaun1-2", "index.html")
+REST = os.path.join(HERE, "..", "..", "work", "dh2-2-rest")
+# 탭·문항은 시험 일정 순: 도덕(12/15) · 과학(12/15) · 영어(12/15) · 생활중국어(12/16) · 역사(12/16)
+REST_FILES = ["moral.json", "science.json", "english.json", "chinese.json", "history.json"]
 
 # ─────────────────────────── SVG 도형 도구 ───────────────────────────
 
@@ -751,6 +758,20 @@ def q_html(subject, q):
     return "".join(parts)
 
 
+def load_rest_subject(fname):
+    """work/dh2-2-rest/*.json 한 과목을 gen.py 문항 형식(dict)으로 바꾼다."""
+    d = json.load(open(os.path.join(REST, fname), encoding="utf-8"))
+    qs = []
+    for q in d["questions"]:
+        qs.append(dict(no=q["no"], pts=q["pts"], meta=q["unit"], stem=q["stem"],
+                       passage=q.get("passage"), choices=q["choices"], ans=q["ans"],
+                       exp=q["explain"], tip=q.get("tip")))
+    y, m, dd = (int(x) for x in d["exam_date"].split("-"))
+    wd = "월화수목금토일"[datetime.date(y, m, dd).weekday()]
+    return dict(key=d["key"], name=d["subject"], qs=qs,
+                desc="1회차와 다른 새 문항 · %d/%d(%s) 시험" % (m, dd, wd))
+
+
 def section(key, name, desc, qs, active=False):
     tot = sum(q["pts"] for q in qs)
     assert tot == 100, (name, tot)
@@ -792,8 +813,17 @@ def main():
     js = js.replace("도원", "예원")
     assert "gaun1" not in js and "가운중" not in js and "도원" not in js, "치환 누락"
 
-    kor_sec = section("korean", "국어", "1회차와 다른 새 문항", KOR, active=True)
-    mat_sec = section("math", "수학", "1회차와 다른 새 문항", MAT)
+    subs = [dict(key="korean", name="국어", desc="1회차와 다른 새 문항", qs=KOR, active=True),
+            dict(key="math", name="수학", desc="1회차와 다른 새 문항", qs=MAT)]
+    subs += [load_rest_subject(f) for f in REST_FILES]
+    keys = [s["key"] for s in subs]
+    assert len(keys) == len(set(keys)), "data-key 중복: %s" % keys
+    secs = "\n    ".join(section(s["key"], s["name"], s["desc"], s["qs"], s.get("active", False))
+                         for s in subs)
+    tabs = "".join('<button type="button" role="tab" class="tab" data-key="%s">%s<span class="tcount">%d</span></button>'
+                   % (s["key"], s["name"], len(s["qs"])) for s in subs)
+    n_q = sum(len(s["qs"]) for s in subs)
+    assert len(subs) == 7 and n_q == 140, (len(subs), n_q)
 
     html = """<!DOCTYPE html>
 <html lang="ko">
@@ -801,7 +831,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f3ef">
-<title>동화중2 2차 예상문제 (2회) · 국어·수학</title>
+<title>동화중2 2차 예상문제 (2회) · 7과목</title>
 <noscript><style>.subject{display:block!important}.subject .fb{display:block!important}</style></noscript>
 <style>%s%s</style>
 </head>
@@ -809,14 +839,14 @@ def main():
 <header class="top">
   <div class="head-in">
     <h1>동화중 2학년 2학기 2차 예상문제 (2회)</h1>
-    <p class="sub">국어 · 수학 2과목 40문항 · 과목별 100점 만점 · 1회차와 다른 새 문항</p>
-    <p class="notice">※ 2026학년도 2학기 2차 정기시험(12/14 월) 대비 <b>2회차</b> 예상문제 · 서술형은 빠져 있습니다</p>
+    <p class="sub">국어 · 수학 · 도덕 · 과학 · 영어 · 생활중국어 · 역사 7과목 140문항 · 과목별 100점 만점 · 1회차와 다른 새 문항</p>
+    <p class="notice">※ 2026학년도 2학기 2차 정기시험(12/14~16) 대비 <b>2회차</b> 예상문제 · 국어와 수학은 12/14(월), 나머지 5과목은 12/15(화)~12/16(수) 시험입니다 · 서술형은 빠져 있습니다</p>
     <p class="help">답을 고르면 이 기기에 자동 저장되고, 채점한 뒤 「📤 주디에게 결과 제출」을 누르면 과목별 100점 만점 점수와 틀린 문항이 주디에게 전달됩니다.</p>
   </div>
 </header>
 <div class="stickybar">
   <div class="stickybar-in">
-    <nav class="tabs" id="tabs" role="tablist" aria-label="과목 선택"><button type="button" role="tab" class="tab" data-key="korean">국어<span class="tcount">20</span></button><button type="button" role="tab" class="tab" data-key="math">수학<span class="tcount">20</span></button></nav>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="과목 선택">%s</nav>
     <div class="prog">
       <div class="bar"><i id="barFill"></i></div>
       <span id="progText"></span>
@@ -827,7 +857,6 @@ def main():
 <main class="wrap">
   <div id="summary"></div>
   <div id="list">
-    %s
     %s
   </div>
 </main>
@@ -842,7 +871,7 @@ def main():
 <script>%s</script>
 </body>
 </html>
-""" % (css, CSS_EXTRA, kor_sec, mat_sec, js)
+""" % (css, CSS_EXTRA, tabs, secs, js)
 
     out = os.path.join(HERE, "index.html")
     open(out, "w", encoding="utf-8").write(html)
