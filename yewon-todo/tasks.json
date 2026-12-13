@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-12T13:11:00+09:00",
+  "updatedAt": "2026-12-13T23:32:08+09:00",
   "tasks": [
+    {
+      "id": "web-exam-2cha",
+      "title": "웹시험지 2차 (국어·수학 100점 만점)",
+      "category": "국어·수학",
+      "note": "12/14(월) 시험 · 2회차 40문항",
+      "links": [
+        {
+          "label": "📝 웹시험지 2차 풀기 (국어·수학)",
+          "url": "https://purejjihye7-collab.github.io/dh2-quiz/dh2-2/"
+        }
+      ],
+      "addedAt": "2026-12-13",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-14",
+      "ts": 1797172328115
+    },
     {
       "id": "kor-3-1",
       "title": "국어 3단원 (1) 피동·인용 표현",
