@@ -68,16 +68,23 @@ def dim(p, q, text, off=(0, 24)):
     return {"t": "dim", "p": p, "q": q, "text": text, "off": off}
 
 
-def render_fig(shapes, s, pad=30):
+def render_fig(shapes, s, pad=9):
+    # 도형 좌표 + 글자·치수선이 실제로 차지하는 자리까지 모두 모아 viewBox를 잡는다(잘림 방지).
     pts = []
     for sh in shapes:
         pts += sh.get("pts", [])
-        if "p" in sh:
-            pts.append(sh["p"])
-        if "q" in sh:
-            pts.append(sh["q"])
-        if "v" in sh:
-            pts.append(sh["v"])
+        for key in ("p", "q", "v"):
+            if key in sh:
+                pts.append(sh[key])
+        if sh["t"] in ("label", "text"):
+            pts.append((sh["p"][0] + sh["dx"] / s, sh["p"][1] - sh["dy"] / s))
+        elif sh["t"] == "dim":
+            off = sh["off"]
+            ou = _unit(off)
+            for base in (sh["p"], sh["q"]):
+                e = (base[0] + off[0] / s, base[1] - off[1] / s)
+                pts.append(e)
+                pts.append((e[0] + ou[0] * 16 / s, e[1] - ou[1] * 16 / s))
     minx = min(p[0] for p in pts)
     maxx = max(p[0] for p in pts)
     miny = min(p[1] for p in pts)
@@ -175,7 +182,7 @@ def fig_m3():
     assert close(_len(_sub(A, H)), 6) and close(_len(_sub(H, B)), 4) and close(_len(_sub(C, H)), 9)
     assert close(_sub(B, A)[0] * _sub(C, A)[0] + _sub(B, A)[1] * _sub(C, A)[1], 0)  # ∠A=90
     assert close(_sub(A, H)[0] * _sub(C, H)[0] + _sub(A, H)[1] * _sub(C, H)[1], 0)  # ∠H=90
-    sh = [poly([A, B, C]), line(A, H), right(A, B, C), right(H, A, B),
+    sh = [poly([A, B, C]), line(A, H), right(H, A, B),
           dot(A), dot(B), dot(C), dot(H),
           label(A, "A", 0, -13), label(B, "B", -12, 9, "end"), label(C, "C", 12, 9, "start"),
           label(H, "H", 8, -8, "start"),
@@ -189,7 +196,7 @@ def fig_m4():
     A = (9, 12)
     assert close(_len(_sub(A, B)), 15) and close(_len(_sub(A, C)), 20) and close(_len(_sub(A, H)), 12)
     assert close(_sub(B, A)[0] * _sub(C, A)[0] + _sub(B, A)[1] * _sub(C, A)[1], 0)
-    sh = [poly([A, B, C]), line(A, H), right(A, B, C), right(H, A, C),
+    sh = [poly([A, B, C]), line(A, H), right(H, A, C),
           dot(A), dot(B), dot(C), dot(H),
           label(A, "A", 0, -13), label(B, "B", -12, 9, "end"), label(C, "C", 12, 9, "start"),
           label(H, "H", 8, -8, "start"),
@@ -211,8 +218,8 @@ def fig_m5():
           dot(A), dot(B), dot(C), dot(D), dot(E),
           label(A, "A", 0, -12), label(B, "B", -11, 10, "end"), label(C, "C", 11, 10, "start"),
           label(D, "D", -11, 0, "end"), label(E, "E", 11, 0, "start"),
-          dim(D, E, "6 cm", (0, -22)),
-          free((5, 0), "AD : DB = 3 : 2", 0, 40)]
+          dim(D, E, "6 cm", (0, -20)),
+          free((5, 0), "AD : DB = 3 : 2", 0, 42)]
     return render_fig(sh, 24)
 
 
@@ -239,8 +246,8 @@ def fig_m6():
           free((1.0, top + 0.55), "l", 0, 0, "middle", 12),
           free((1.0, P2[1] + 0.55), "m", 0, 0, "middle", 12),
           free((1.0, 0.55), "n", 0, 0, "middle", 12),
-          free(_mul(_add(P1, P2), 0.5), "4 cm", -13, 4, "end"),
-          free(_mul(_add(P2, P3), 0.5), "6 cm", -13, 4, "end"),
+          free(_mul(_add(P1, P2), 0.5), "4 cm", 13, 4, "start"),
+          free(_mul(_add(P2, P3), 0.5), "6 cm", 13, 4, "start"),
           free(_mul(_add(Q1, Q2), 0.5), "6 cm", 13, 4, "start"),
           free(_mul(_add(Q2, Q3), 0.5), "x cm", 13, 4, "start")]
     return render_fig(sh, 12)
@@ -259,7 +266,7 @@ def fig_m7():
           dot(A), dot(B), dot(C), dot(D), dot(E), dot(G),
           label(A, "A", 0, -12), label(B, "B", -11, 10, "end"), label(C, "C", 11, 10, "start"),
           label(D, "D", 0, 18), label(E, "E", 11, -6, "start"), label(G, "G", 8, 14, "start"),
-          dim(B, G, "8 cm", (-24, 0))]
+          free(_mul(_add(B, G), 0.5), "8 cm", 4, 17)]
     return render_fig(sh, 24)
 
 
@@ -282,7 +289,7 @@ def fig_m8():
           label(A, "A", 0, -12), label(B, "B", -11, 10, "end"), label(C, "C", 11, 10, "start"),
           label(D, "D", 0, 18), label(E, "E", 12, -2, "start"), label(F, "F", -12, -2, "end"),
           label(G, "G", 6, 15, "start"),
-          free((4.0, 8.0), "△ABC = 72 cm²", 0, -18, "middle", 11)]
+          free((6.0, 0.0), "△ABC = 72 cm²", 0, 44, "middle", 11)]
     return render_fig(sh, 22)
 
 
@@ -763,6 +770,7 @@ CSS_EXTRA = """
 .fig{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
 .fl{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;fill:#12503f}
 .dm{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:10.5px;font-weight:600;fill:#4c6b60}
+.fl,.dm{paint-order:stroke;stroke:#fbfaf7;stroke-width:3.4px;stroke-linejoin:round}
 .figbox figcaption{font-size:.72rem;color:var(--muted);margin-top:3px}
 .badge-km{display:inline-block;font-size:.72rem;font-weight:700;color:#0f5c46;background:#e8f4ef;
   border:1px solid #bfe0d3;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}

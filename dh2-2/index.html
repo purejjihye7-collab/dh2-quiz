@@ -204,6 +204,7 @@ th{background:#f3f1eb;font-weight:700;white-space:nowrap}
 .fig{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
 .fl{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;fill:#12503f}
 .dm{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:10.5px;font-weight:600;fill:#4c6b60}
+.fl,.dm{paint-order:stroke;stroke:#fbfaf7;stroke-width:3.4px;stroke-linejoin:round}
 .figbox figcaption{font-size:.72rem;color:var(--muted);margin-top:3px}
 .badge-km{display:inline-block;font-size:.72rem;font-weight:700;color:#0f5c46;background:#e8f4ef;
   border:1px solid #bfe0d3;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
@@ -258,174 +259,169 @@ th{background:#f3f1eb;font-weight:700;white-space:nowrap}
     <div class="subhead"><h2>수학</h2><p class="subdesc">객관식 20문항 · 만점 100점 · 1회차와 다른 새 문항</p></div>
     <article class="q" data-no="1" data-ans="2" data-pts="4" data-points="4"><div class="cardhead"><span class="num">1</span><span class="meta">[4점] 7단원 01. 도형의 닮음 · 겉넓이와 부피의 비</span></div><p class="stem">닮음비가 2 : 3인 두 닮은 직육면체 A, B가 있다. A의 겉넓이가 24 cm²일 때, B의 겉넓이는?</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">36 cm²</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">48 cm²</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">54 cm²</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">60 cm²</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">72 cm²</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 닮음비가 2 : 3이면 겉넓이의 비는 2² : 3² = 4 : 9이다. A의 겉넓이가 24 cm²이므로 B의 겉넓이는 24 × 9/4 = 54 cm²이다.</div><p class="tip">▶ 닮음비 m : n → 둘레 m : n, 겉넓이(넓이) m² : n², 부피 m³ : n³.</p></div></article>
     <article class="q" data-no="2" data-ans="4" data-pts="5" data-points="5"><div class="cardhead"><span class="num">2</span><span class="meta">[5점] 7단원 01. 도형의 닮음 · 삼각형의 닮음 조건</span></div><p class="stem">다음 조건만으로 △ABC ∽ △DEF임을 알 수 없는 것은?</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">AB : DE = BC : EF = CA : FD</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">AB : DE = BC : EF이고 ∠B = ∠E</span></button><button type="button" class="choice" data-c="2"><span class="mark">③</span><span class="txt">∠A = ∠D이고 ∠B = ∠E</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">AB : DE = CA : FD이고 ∠A = ∠D</span></button><button type="button" class="choice correct" data-c="4"><span class="mark">⑤</span><span class="txt">AB : DE = BC : EF이고 ∠A = ∠D</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">⑤</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> ①은 SSS, ②는 두 변의 비와 그 끼인각(∠B와 ∠E)이 같으므로 SAS, ③은 AA, ④는 두 변 AB·CA의 비와 그 끼인각(∠A와 ∠D)이 같으므로 SAS이다. ⑤는 ∠A가 두 변 AB, BC의 끼인각이 아니므로 닮음임을 알 수 없다.</div><p class="tip">▶ SAS는 반드시 ‘끼인각’이어야 합니다. 끼인각이 아니면 닮음이 아닙니다.</p></div></article>
-    <article class="q" data-no="3" data-ans="1" data-pts="5" data-points="5"><div class="cardhead"><span class="num">3</span><span class="meta">[5점] 7단원 01. 도형의 닮음 · 직각삼각형의 닮음</span></div><p class="stem">그림과 같이 ∠A = 90°인 직각삼각형 ABC에서 빗변 BC에 내린 수선의 발을 H라 하자. BH = 4 cm, HC = 9 cm일 때, AH의 길이는?</p><figure class="figbox"><svg viewBox="0 0 294.0 168.0" width="294.0" height="168.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<polygon points="102.0,30.0 30.0,138.0 264.0,138.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
-<line x1="102.0" y1="30.0" x2="102.0" y2="138.0" stroke="#17795e" stroke-width="1.6"/>
-<path d="M97.0,37.5 L104.5,42.5 L109.5,35.0" fill="none" stroke="#17795e" stroke-width="1.2"/>
-<path d="M102.0,129.0 L93.0,129.0 L93.0,138.0" fill="none" stroke="#17795e" stroke-width="1.2"/>
-<circle cx="102.0" cy="30.0" r="2.6" fill="#17795e"/>
-<circle cx="30.0" cy="138.0" r="2.6" fill="#17795e"/>
-<circle cx="264.0" cy="138.0" r="2.6" fill="#17795e"/>
-<circle cx="102.0" cy="138.0" r="2.6" fill="#17795e"/>
-<text x="102.0" y="17.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
-<text x="18.0" y="147.0" class="fl" font-size="12.5" text-anchor="end">B</text>
-<text x="276.0" y="147.0" class="fl" font-size="12.5" text-anchor="start">C</text>
-<text x="110.0" y="130.0" class="fl" font-size="12.5" text-anchor="start">H</text>
-<line x1="30.0" y1="162.0" x2="102.0" y2="162.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="34.0" y1="166.0" x2="26.0" y2="158.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="106.0" y1="166.0" x2="98.0" y2="158.0" stroke="#9db3aa" stroke-width="1"/>
-<text x="66.0" y="177.0" class="dm" text-anchor="middle">4 cm</text>
-<line x1="102.0" y1="162.0" x2="264.0" y2="162.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="106.0" y1="166.0" x2="98.0" y2="158.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="268.0" y1="166.0" x2="260.0" y2="158.0" stroke="#9db3aa" stroke-width="1"/>
-<text x="183.0" y="177.0" class="dm" text-anchor="middle">9 cm</text>
+    <article class="q" data-no="3" data-ans="1" data-pts="5" data-points="5"><div class="cardhead"><span class="num">3</span><span class="meta">[5점] 7단원 01. 도형의 닮음 · 직각삼각형의 닮음</span></div><p class="stem">그림과 같이 ∠A = 90°인 직각삼각형 ABC에서 빗변 BC에 내린 수선의 발을 H라 하자. BH = 4 cm, HC = 9 cm일 때, AH의 길이는?</p><figure class="figbox"><svg viewBox="0 0 276.0 179.0" width="276.0" height="179.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<polygon points="93.0,22.0 21.0,130.0 255.0,130.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
+<line x1="93.0" y1="22.0" x2="93.0" y2="130.0" stroke="#17795e" stroke-width="1.6"/>
+<path d="M93.0,121.0 L84.0,121.0 L84.0,130.0" fill="none" stroke="#17795e" stroke-width="1.2"/>
+<circle cx="93.0" cy="22.0" r="2.6" fill="#17795e"/>
+<circle cx="21.0" cy="130.0" r="2.6" fill="#17795e"/>
+<circle cx="255.0" cy="130.0" r="2.6" fill="#17795e"/>
+<circle cx="93.0" cy="130.0" r="2.6" fill="#17795e"/>
+<text x="93.0" y="9.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
+<text x="9.0" y="139.0" class="fl" font-size="12.5" text-anchor="end">B</text>
+<text x="267.0" y="139.0" class="fl" font-size="12.5" text-anchor="start">C</text>
+<text x="101.0" y="122.0" class="fl" font-size="12.5" text-anchor="start">H</text>
+<line x1="21.0" y1="154.0" x2="93.0" y2="154.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="25.0" y1="158.0" x2="17.0" y2="150.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="97.0" y1="158.0" x2="89.0" y2="150.0" stroke="#9db3aa" stroke-width="1"/>
+<text x="57.0" y="169.0" class="dm" text-anchor="middle">4 cm</text>
+<line x1="93.0" y1="154.0" x2="255.0" y2="154.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="97.0" y1="158.0" x2="89.0" y2="150.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="259.0" y1="158.0" x2="251.0" y2="150.0" stroke="#9db3aa" stroke-width="1"/>
+<text x="174.0" y="169.0" class="dm" text-anchor="middle">9 cm</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">5 cm</span></button><button type="button" class="choice correct" data-c="1"><span class="mark">②</span><span class="txt">6 cm</span></button><button type="button" class="choice" data-c="2"><span class="mark">③</span><span class="txt">7 cm</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">8 cm</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">10 cm</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">②</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> △ABH ∽ △CAH이므로 AH² = BH × HC가 성립한다. AH² = 4 × 9 = 36이므로 AH = 6 cm이다.</div><p class="tip">▶ 직각삼각형의 수선: AH² = BH × CH, AB² = BH × BC, AC² = CH × CB.</p></div></article>
-    <article class="q" data-no="4" data-ans="2" data-pts="6" data-points="6"><div class="cardhead"><span class="num">4</span><span class="meta">[6점] 7단원 01. 도형의 닮음 · 직각삼각형의 닮음</span></div><p class="stem">그림과 같이 ∠A = 90°인 직각삼각형 ABC에서 빗변 BC에 내린 수선의 발을 H라 하자. BH = 9 cm, HC = 16 cm일 때, AB의 길이는?</p><figure class="figbox"><svg viewBox="0 0 322.5 186.0" width="322.5" height="186.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<polygon points="124.5,30.0 30.0,156.0 292.5,156.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
-<line x1="124.5" y1="30.0" x2="124.5" y2="156.0" stroke="#17795e" stroke-width="1.6"/>
-<path d="M119.1,37.2 L126.3,42.6 L131.7,35.4" fill="none" stroke="#17795e" stroke-width="1.2"/>
-<path d="M124.5,147.0 L133.5,147.0 L133.5,156.0" fill="none" stroke="#17795e" stroke-width="1.2"/>
-<circle cx="124.5" cy="30.0" r="2.6" fill="#17795e"/>
-<circle cx="30.0" cy="156.0" r="2.6" fill="#17795e"/>
-<circle cx="292.5" cy="156.0" r="2.6" fill="#17795e"/>
-<circle cx="124.5" cy="156.0" r="2.6" fill="#17795e"/>
-<text x="124.5" y="17.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
-<text x="18.0" y="165.0" class="fl" font-size="12.5" text-anchor="end">B</text>
-<text x="304.5" y="165.0" class="fl" font-size="12.5" text-anchor="start">C</text>
-<text x="132.5" y="148.0" class="fl" font-size="12.5" text-anchor="start">H</text>
-<line x1="30.0" y1="180.0" x2="124.5" y2="180.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="34.0" y1="184.0" x2="26.0" y2="176.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="128.5" y1="184.0" x2="120.5" y2="176.0" stroke="#9db3aa" stroke-width="1"/>
-<text x="77.2" y="195.0" class="dm" text-anchor="middle">9 cm</text>
-<line x1="124.5" y1="180.0" x2="292.5" y2="180.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="128.5" y1="184.0" x2="120.5" y2="176.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="296.5" y1="184.0" x2="288.5" y2="176.0" stroke="#9db3aa" stroke-width="1"/>
-<text x="208.5" y="195.0" class="dm" text-anchor="middle">16 cm</text>
+    <article class="q" data-no="4" data-ans="2" data-pts="6" data-points="6"><div class="cardhead"><span class="num">4</span><span class="meta">[6점] 7단원 01. 도형의 닮음 · 직각삼각형의 닮음</span></div><p class="stem">그림과 같이 ∠A = 90°인 직각삼각형 ABC에서 빗변 BC에 내린 수선의 발을 H라 하자. BH = 9 cm, HC = 16 cm일 때, AB의 길이는?</p><figure class="figbox"><svg viewBox="0 0 304.5 197.0" width="304.5" height="197.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<polygon points="115.5,22.0 21.0,148.0 283.5,148.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
+<line x1="115.5" y1="22.0" x2="115.5" y2="148.0" stroke="#17795e" stroke-width="1.6"/>
+<path d="M115.5,139.0 L124.5,139.0 L124.5,148.0" fill="none" stroke="#17795e" stroke-width="1.2"/>
+<circle cx="115.5" cy="22.0" r="2.6" fill="#17795e"/>
+<circle cx="21.0" cy="148.0" r="2.6" fill="#17795e"/>
+<circle cx="283.5" cy="148.0" r="2.6" fill="#17795e"/>
+<circle cx="115.5" cy="148.0" r="2.6" fill="#17795e"/>
+<text x="115.5" y="9.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
+<text x="9.0" y="157.0" class="fl" font-size="12.5" text-anchor="end">B</text>
+<text x="295.5" y="157.0" class="fl" font-size="12.5" text-anchor="start">C</text>
+<text x="123.5" y="140.0" class="fl" font-size="12.5" text-anchor="start">H</text>
+<line x1="21.0" y1="172.0" x2="115.5" y2="172.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="25.0" y1="176.0" x2="17.0" y2="168.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="119.5" y1="176.0" x2="111.5" y2="168.0" stroke="#9db3aa" stroke-width="1"/>
+<text x="68.2" y="187.0" class="dm" text-anchor="middle">9 cm</text>
+<line x1="115.5" y1="172.0" x2="283.5" y2="172.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="119.5" y1="176.0" x2="111.5" y2="168.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="287.5" y1="176.0" x2="279.5" y2="168.0" stroke="#9db3aa" stroke-width="1"/>
+<text x="199.5" y="187.0" class="dm" text-anchor="middle">16 cm</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">12 cm</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">13 cm</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">15 cm</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">16 cm</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">20 cm</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> △ABH ∽ △CBA이므로 AB² = BH × BC이다. BC = 9 + 16 = 25 cm이므로 AB² = 9 × 25 = 225, AB = 15 cm이다.</div><p class="tip">▶ 수선을 내리면 △ABH ∽ △CBA. AB는 BH와 전체 빗변 BC의 곱으로 구합니다.</p></div></article>
-    <article class="q" data-no="5" data-ans="2" data-pts="4" data-points="4"><div class="cardhead"><span class="num">5</span><span class="meta">[4점] 7단원 02. 닮음의 활용 · 삼각형과 평행선</span></div><p class="stem">그림과 같이 △ABC에서 점 D, E가 각각 변 AB, AC 위에 있고 DE ∥ BC이다. AD : DB = 3 : 2이고 DE = 6 cm일 때, BC의 길이는?</p><figure class="figbox"><svg viewBox="0 0 300.0 228.0" width="300.0" height="228.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<polygon points="130.8,30.0 30.0,198.0 270.0,198.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
-<line x1="70.3" y1="130.8" x2="214.3" y2="130.8" stroke="#17795e" stroke-width="1.6"/>
-<path d="M132.3,134.8 L138.3,130.8 L132.3,126.8" fill="none" stroke="#17795e" stroke-width="1.3"/>
-<path d="M140.3,134.8 L146.3,130.8 L140.3,126.8" fill="none" stroke="#17795e" stroke-width="1.3"/>
-<path d="M140.0,202.0 L146.0,198.0 L140.0,194.0" fill="none" stroke="#17795e" stroke-width="1.3"/>
-<path d="M148.0,202.0 L154.0,198.0 L148.0,194.0" fill="none" stroke="#17795e" stroke-width="1.3"/>
-<circle cx="130.8" cy="30.0" r="2.6" fill="#17795e"/>
-<circle cx="30.0" cy="198.0" r="2.6" fill="#17795e"/>
-<circle cx="270.0" cy="198.0" r="2.6" fill="#17795e"/>
-<circle cx="70.3" cy="130.8" r="2.6" fill="#17795e"/>
-<circle cx="214.3" cy="130.8" r="2.6" fill="#17795e"/>
-<text x="130.8" y="18.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
-<text x="19.0" y="208.0" class="fl" font-size="12.5" text-anchor="end">B</text>
-<text x="281.0" y="208.0" class="fl" font-size="12.5" text-anchor="start">C</text>
-<text x="59.3" y="130.8" class="fl" font-size="12.5" text-anchor="end">D</text>
-<text x="225.3" y="130.8" class="fl" font-size="12.5" text-anchor="start">E</text>
-<line x1="70.3" y1="108.8" x2="214.3" y2="108.8" stroke="#9db3aa" stroke-width="1"/>
-<line x1="74.3" y1="112.8" x2="66.3" y2="104.8" stroke="#9db3aa" stroke-width="1"/>
-<line x1="218.3" y1="112.8" x2="210.3" y2="104.8" stroke="#9db3aa" stroke-width="1"/>
-<text x="142.3" y="99.8" class="dm" text-anchor="middle">6 cm</text>
-<text x="150.0" y="238.0" class="dm" font-size="11" text-anchor="middle">AD : DB = 3 : 2</text>
+    <article class="q" data-no="5" data-ans="2" data-pts="4" data-points="4"><div class="cardhead"><span class="num">5</span><span class="meta">[4점] 7단원 02. 닮음의 활용 · 삼각형과 평행선</span></div><p class="stem">그림과 같이 △ABC에서 점 D, E가 각각 변 AB, AC 위에 있고 DE ∥ BC이다. AD : DB = 3 : 2이고 DE = 6 cm일 때, BC의 길이는?</p><figure class="figbox"><svg viewBox="0 0 280.0 240.0" width="280.0" height="240.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<polygon points="120.8,21.0 20.0,189.0 260.0,189.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
+<line x1="60.3" y1="121.8" x2="204.3" y2="121.8" stroke="#17795e" stroke-width="1.6"/>
+<path d="M122.3,125.8 L128.3,121.8 L122.3,117.8" fill="none" stroke="#17795e" stroke-width="1.3"/>
+<path d="M130.3,125.8 L136.3,121.8 L130.3,117.8" fill="none" stroke="#17795e" stroke-width="1.3"/>
+<path d="M130.0,193.0 L136.0,189.0 L130.0,185.0" fill="none" stroke="#17795e" stroke-width="1.3"/>
+<path d="M138.0,193.0 L144.0,189.0 L138.0,185.0" fill="none" stroke="#17795e" stroke-width="1.3"/>
+<circle cx="120.8" cy="21.0" r="2.6" fill="#17795e"/>
+<circle cx="20.0" cy="189.0" r="2.6" fill="#17795e"/>
+<circle cx="260.0" cy="189.0" r="2.6" fill="#17795e"/>
+<circle cx="60.3" cy="121.8" r="2.6" fill="#17795e"/>
+<circle cx="204.3" cy="121.8" r="2.6" fill="#17795e"/>
+<text x="120.8" y="9.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
+<text x="9.0" y="199.0" class="fl" font-size="12.5" text-anchor="end">B</text>
+<text x="271.0" y="199.0" class="fl" font-size="12.5" text-anchor="start">C</text>
+<text x="49.3" y="121.8" class="fl" font-size="12.5" text-anchor="end">D</text>
+<text x="215.3" y="121.8" class="fl" font-size="12.5" text-anchor="start">E</text>
+<line x1="60.3" y1="101.8" x2="204.3" y2="101.8" stroke="#9db3aa" stroke-width="1"/>
+<line x1="64.3" y1="105.8" x2="56.3" y2="97.8" stroke="#9db3aa" stroke-width="1"/>
+<line x1="208.3" y1="105.8" x2="200.3" y2="97.8" stroke="#9db3aa" stroke-width="1"/>
+<text x="132.3" y="92.8" class="dm" text-anchor="middle">6 cm</text>
+<text x="140.0" y="231.0" class="dm" font-size="11" text-anchor="middle">AD : DB = 3 : 2</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">8 cm</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">9 cm</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">10 cm</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">12 cm</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">15 cm</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> AD : DB = 3 : 2이므로 AD : AB = 3 : 5이다. DE ∥ BC이므로 △ADE ∽ △ABC이고 닮음비는 3 : 5이다. DE : BC = 3 : 5에서 6 : BC = 3 : 5, BC = 10 cm이다.</div><p class="tip">▶ AD : DB = 3 : 2일 때 닮음비는 3 : 5(전체 변의 비)입니다. 3 : 2를 그대로 쓰지 않도록 주의!</p></div></article>
-    <article class="q" data-no="6" data-ans="2" data-pts="5" data-points="5"><div class="cardhead"><span class="num">6</span><span class="meta">[5점] 7단원 02. 닮음의 활용 · 평행선 사이의 선분의 비</span></div><p class="stem">그림과 같이 세 직선 l, m, n이 서로 평행할 때, x의 값은?</p><figure class="figbox"><svg viewBox="0 0 317.9 162.6" width="317.9" height="162.6" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<line x1="30.0" y1="36.6" x2="287.9" y2="36.6" stroke="#17795e" stroke-width="1.6"/>
-<line x1="30.0" y1="94.2" x2="287.9" y2="94.2" stroke="#17795e" stroke-width="1.6"/>
-<line x1="30.0" y1="132.6" x2="287.9" y2="132.6" stroke="#17795e" stroke-width="1.6"/>
-<line x1="46.8" y1="132.6" x2="118.8" y2="36.6" stroke="#17795e" stroke-width="1.6"/>
-<line x1="126.0" y1="132.6" x2="278.3" y2="36.6" stroke="#17795e" stroke-width="1.6"/>
-<circle cx="46.8" cy="132.6" r="2.6" fill="#17795e"/>
-<circle cx="75.6" cy="94.2" r="2.6" fill="#17795e"/>
-<circle cx="118.8" cy="36.6" r="2.6" fill="#17795e"/>
-<circle cx="126.0" cy="132.6" r="2.6" fill="#17795e"/>
-<circle cx="186.9" cy="94.2" r="2.6" fill="#17795e"/>
-<circle cx="278.3" cy="36.6" r="2.6" fill="#17795e"/>
-<text x="34.8" y="30.0" class="dm" font-size="12" text-anchor="middle">l</text>
-<text x="34.8" y="87.6" class="dm" font-size="12" text-anchor="middle">m</text>
-<text x="34.8" y="126.0" class="dm" font-size="12" text-anchor="middle">n</text>
-<text x="48.2" y="117.4" class="dm" font-size="11" text-anchor="end">4 cm</text>
-<text x="84.2" y="69.4" class="dm" font-size="11" text-anchor="end">6 cm</text>
-<text x="169.5" y="117.4" class="dm" font-size="11" text-anchor="start">6 cm</text>
-<text x="245.6" y="69.4" class="dm" font-size="11" text-anchor="start">x cm</text>
+    <article class="q" data-no="6" data-ans="2" data-pts="5" data-points="5"><div class="cardhead"><span class="num">6</span><span class="meta">[5점] 7단원 02. 닮음의 활용 · 평행선 사이의 선분의 비</span></div><p class="stem">그림과 같이 세 직선 l, m, n이 서로 평행할 때, x의 값은?</p><figure class="figbox"><svg viewBox="0 0 275.9 120.6" width="275.9" height="120.6" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<line x1="9.0" y1="15.6" x2="266.9" y2="15.6" stroke="#17795e" stroke-width="1.6"/>
+<line x1="9.0" y1="73.2" x2="266.9" y2="73.2" stroke="#17795e" stroke-width="1.6"/>
+<line x1="9.0" y1="111.6" x2="266.9" y2="111.6" stroke="#17795e" stroke-width="1.6"/>
+<line x1="25.8" y1="111.6" x2="97.8" y2="15.6" stroke="#17795e" stroke-width="1.6"/>
+<line x1="105.0" y1="111.6" x2="257.3" y2="15.6" stroke="#17795e" stroke-width="1.6"/>
+<circle cx="25.8" cy="111.6" r="2.6" fill="#17795e"/>
+<circle cx="54.6" cy="73.2" r="2.6" fill="#17795e"/>
+<circle cx="97.8" cy="15.6" r="2.6" fill="#17795e"/>
+<circle cx="105.0" cy="111.6" r="2.6" fill="#17795e"/>
+<circle cx="165.9" cy="73.2" r="2.6" fill="#17795e"/>
+<circle cx="257.3" cy="15.6" r="2.6" fill="#17795e"/>
+<text x="13.8" y="9.0" class="dm" font-size="12" text-anchor="middle">l</text>
+<text x="13.8" y="66.6" class="dm" font-size="12" text-anchor="middle">m</text>
+<text x="13.8" y="105.0" class="dm" font-size="12" text-anchor="middle">n</text>
+<text x="53.2" y="96.4" class="dm" font-size="11" text-anchor="start">4 cm</text>
+<text x="89.2" y="48.4" class="dm" font-size="11" text-anchor="start">6 cm</text>
+<text x="148.5" y="96.4" class="dm" font-size="11" text-anchor="start">6 cm</text>
+<text x="224.6" y="48.4" class="dm" font-size="11" text-anchor="start">x cm</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">7 cm</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">8 cm</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">9 cm</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">10 cm</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">12 cm</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> l ∥ m ∥ n이면 두 직선 위에서 잘린 선분의 길이의 비가 같다. 따라서 4 : 6 = 6 : x이고, 4x = 36에서 x = 9 cm이다.</div><p class="tip">▶ 평행선 사이의 선분: a : b = a′ : b′ (비례식으로 풀면 됩니다).</p></div></article>
-    <article class="q" data-no="7" data-ans="1" data-pts="5" data-points="5"><div class="cardhead"><span class="num">7</span><span class="meta">[5점] 7단원 02. 닮음의 활용 · 삼각형의 무게중심</span></div><p class="stem">그림과 같이 △ABC의 두 중선 AD, BE가 점 G에서 만난다. BG = 8 cm일 때, BE의 길이는?</p><figure class="figbox"><svg viewBox="0 0 300.0 228.0" width="300.0" height="228.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<polygon points="102.0,30.0 30.0,198.0 270.0,198.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
-<line x1="102.0" y1="30.0" x2="150.0" y2="198.0" stroke="#17795e" stroke-width="1.6"/>
-<line x1="30.0" y1="198.0" x2="186.0" y2="114.0" stroke="#17795e" stroke-width="1.6"/>
-<circle cx="102.0" cy="30.0" r="2.6" fill="#17795e"/>
-<circle cx="30.0" cy="198.0" r="2.6" fill="#17795e"/>
-<circle cx="270.0" cy="198.0" r="2.6" fill="#17795e"/>
-<circle cx="150.0" cy="198.0" r="2.6" fill="#17795e"/>
-<circle cx="186.0" cy="114.0" r="2.6" fill="#17795e"/>
-<circle cx="134.0" cy="142.0" r="2.6" fill="#17795e"/>
-<text x="102.0" y="18.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
-<text x="19.0" y="208.0" class="fl" font-size="12.5" text-anchor="end">B</text>
-<text x="281.0" y="208.0" class="fl" font-size="12.5" text-anchor="start">C</text>
-<text x="150.0" y="216.0" class="fl" font-size="12.5" text-anchor="middle">D</text>
-<text x="197.0" y="108.0" class="fl" font-size="12.5" text-anchor="start">E</text>
-<text x="142.0" y="156.0" class="fl" font-size="12.5" text-anchor="start">G</text>
-<line x1="6.0" y1="198.0" x2="110.0" y2="142.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="11.4" y1="199.6" x2="0.6" y2="196.4" stroke="#9db3aa" stroke-width="1"/>
-<line x1="115.4" y1="143.6" x2="104.6" y2="140.4" stroke="#9db3aa" stroke-width="1"/>
-<text x="46.0" y="173.0" class="dm" text-anchor="middle">8 cm</text>
+    <article class="q" data-no="7" data-ans="1" data-pts="5" data-points="5"><div class="cardhead"><span class="num">7</span><span class="meta">[5점] 7단원 02. 닮음의 활용 · 삼각형의 무게중심</span></div><p class="stem">그림과 같이 △ABC의 두 중선 AD, BE가 점 G에서 만난다. BG = 8 cm일 때, BE의 길이는?</p><figure class="figbox"><svg viewBox="0 0 280.0 216.0" width="280.0" height="216.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<polygon points="92.0,21.0 20.0,189.0 260.0,189.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
+<line x1="92.0" y1="21.0" x2="140.0" y2="189.0" stroke="#17795e" stroke-width="1.6"/>
+<line x1="20.0" y1="189.0" x2="176.0" y2="105.0" stroke="#17795e" stroke-width="1.6"/>
+<circle cx="92.0" cy="21.0" r="2.6" fill="#17795e"/>
+<circle cx="20.0" cy="189.0" r="2.6" fill="#17795e"/>
+<circle cx="260.0" cy="189.0" r="2.6" fill="#17795e"/>
+<circle cx="140.0" cy="189.0" r="2.6" fill="#17795e"/>
+<circle cx="176.0" cy="105.0" r="2.6" fill="#17795e"/>
+<circle cx="124.0" cy="133.0" r="2.6" fill="#17795e"/>
+<text x="92.0" y="9.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
+<text x="9.0" y="199.0" class="fl" font-size="12.5" text-anchor="end">B</text>
+<text x="271.0" y="199.0" class="fl" font-size="12.5" text-anchor="start">C</text>
+<text x="140.0" y="207.0" class="fl" font-size="12.5" text-anchor="middle">D</text>
+<text x="187.0" y="99.0" class="fl" font-size="12.5" text-anchor="start">E</text>
+<text x="132.0" y="147.0" class="fl" font-size="12.5" text-anchor="start">G</text>
+<text x="76.0" y="178.0" class="dm" font-size="11" text-anchor="middle">8 cm</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">10 cm</span></button><button type="button" class="choice correct" data-c="1"><span class="mark">②</span><span class="txt">12 cm</span></button><button type="button" class="choice" data-c="2"><span class="mark">③</span><span class="txt">14 cm</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">16 cm</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">24 cm</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">②</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 무게중심 G는 중선을 꼭짓점에서부터 2 : 1로 나눈다. BG : GE = 2 : 1이므로 GE = 8 ÷ 2 = 4 cm이고, BE = BG + GE = 8 + 4 = 12 cm이다.</div><p class="tip">▶ 무게중심은 중선을 2 : 1로 나누므로 BG = (2/3)BE, GE = (1/3)BE.</p></div></article>
-    <article class="q" data-no="8" data-ans="2" data-pts="6" data-points="6"><div class="cardhead"><span class="num">8</span><span class="meta">[6점] 7단원 02. 닮음의 활용 · 무게중심과 넓이</span></div><p class="stem">그림과 같이 점 G가 △ABC의 무게중심이고 △ABC의 넓이가 72 cm²일 때, △GBC의 넓이는?</p><figure class="figbox"><svg viewBox="0 0 324.0 236.0" width="324.0" height="236.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<polygon points="118.0,30.0 30.0,206.0 294.0,206.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
-<polygon points="147.3,147.3 30.0,206.0 294.0,206.0" fill="#d8ece2" stroke="#17795e" stroke-width="1.2"/>
-<line x1="118.0" y1="30.0" x2="162.0" y2="206.0" stroke="#17795e" stroke-width="1.6"/>
-<line x1="30.0" y1="206.0" x2="206.0" y2="118.0" stroke="#17795e" stroke-width="1.6"/>
-<line x1="294.0" y1="206.0" x2="74.0" y2="118.0" stroke="#17795e" stroke-width="1.6"/>
-<circle cx="118.0" cy="30.0" r="2.6" fill="#17795e"/>
-<circle cx="30.0" cy="206.0" r="2.6" fill="#17795e"/>
-<circle cx="294.0" cy="206.0" r="2.6" fill="#17795e"/>
-<circle cx="162.0" cy="206.0" r="2.6" fill="#17795e"/>
-<circle cx="206.0" cy="118.0" r="2.6" fill="#17795e"/>
-<circle cx="74.0" cy="118.0" r="2.6" fill="#17795e"/>
-<circle cx="147.3" cy="147.3" r="2.6" fill="#17795e"/>
-<text x="118.0" y="18.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
-<text x="19.0" y="216.0" class="fl" font-size="12.5" text-anchor="end">B</text>
-<text x="305.0" y="216.0" class="fl" font-size="12.5" text-anchor="start">C</text>
-<text x="162.0" y="224.0" class="fl" font-size="12.5" text-anchor="middle">D</text>
-<text x="218.0" y="116.0" class="fl" font-size="12.5" text-anchor="start">E</text>
-<text x="62.0" y="116.0" class="fl" font-size="12.5" text-anchor="end">F</text>
-<text x="153.3" y="162.3" class="fl" font-size="12.5" text-anchor="start">G</text>
-<text x="118.0" y="12.0" class="dm" font-size="11" text-anchor="middle">△ABC = 72 cm²</text>
+    <article class="q" data-no="8" data-ans="2" data-pts="6" data-points="6"><div class="cardhead"><span class="num">8</span><span class="meta">[6점] 7단원 02. 닮음의 활용 · 무게중심과 넓이</span></div><p class="stem">그림과 같이 점 G가 △ABC의 무게중심이고 △ABC의 넓이가 72 cm²일 때, △GBC의 넓이는?</p><figure class="figbox"><svg viewBox="0 0 304.0 250.0" width="304.0" height="250.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<polygon points="108.0,21.0 20.0,197.0 284.0,197.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
+<polygon points="137.3,138.3 20.0,197.0 284.0,197.0" fill="#d8ece2" stroke="#17795e" stroke-width="1.2"/>
+<line x1="108.0" y1="21.0" x2="152.0" y2="197.0" stroke="#17795e" stroke-width="1.6"/>
+<line x1="20.0" y1="197.0" x2="196.0" y2="109.0" stroke="#17795e" stroke-width="1.6"/>
+<line x1="284.0" y1="197.0" x2="64.0" y2="109.0" stroke="#17795e" stroke-width="1.6"/>
+<circle cx="108.0" cy="21.0" r="2.6" fill="#17795e"/>
+<circle cx="20.0" cy="197.0" r="2.6" fill="#17795e"/>
+<circle cx="284.0" cy="197.0" r="2.6" fill="#17795e"/>
+<circle cx="152.0" cy="197.0" r="2.6" fill="#17795e"/>
+<circle cx="196.0" cy="109.0" r="2.6" fill="#17795e"/>
+<circle cx="64.0" cy="109.0" r="2.6" fill="#17795e"/>
+<circle cx="137.3" cy="138.3" r="2.6" fill="#17795e"/>
+<text x="108.0" y="9.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
+<text x="9.0" y="207.0" class="fl" font-size="12.5" text-anchor="end">B</text>
+<text x="295.0" y="207.0" class="fl" font-size="12.5" text-anchor="start">C</text>
+<text x="152.0" y="215.0" class="fl" font-size="12.5" text-anchor="middle">D</text>
+<text x="208.0" y="107.0" class="fl" font-size="12.5" text-anchor="start">E</text>
+<text x="52.0" y="107.0" class="fl" font-size="12.5" text-anchor="end">F</text>
+<text x="143.3" y="153.3" class="fl" font-size="12.5" text-anchor="start">G</text>
+<text x="152.0" y="241.0" class="dm" font-size="11" text-anchor="middle">△ABC = 72 cm²</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">12 cm²</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">18 cm²</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">24 cm²</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">36 cm²</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">48 cm²</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 무게중심과 세 꼭짓점을 이으면 삼각형의 넓이가 6등분되고, △GBC = △GCA = △GAB = (1/3)△ABC이다. 따라서 △GBC = 72 ÷ 3 = 24 cm²이다.</div><p class="tip">▶ △GBC · △GCA · △GAB는 각각 전체 넓이의 1/3, 6등분한 작은 삼각형은 각각 1/6.</p></div></article>
     <article class="q" data-no="9" data-ans="3" data-pts="5" data-points="5"><div class="cardhead"><span class="num">9</span><span class="meta">[5점] 7단원 02. 닮음의 활용 · 축척</span></div><p class="stem">축척이 1 : 25000인 지도에서 두 지점 사이의 거리가 8 cm로 측정되었다. 실제 두 지점 사이의 거리는?</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">200 m</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">500 m</span></button><button type="button" class="choice" data-c="2"><span class="mark">③</span><span class="txt">1 km</span></button><button type="button" class="choice correct" data-c="3"><span class="mark">④</span><span class="txt">2 km</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">4 km</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">④</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 실제 거리 = 8 cm × 25000 = 200000 cm이다. 200000 cm = 2000 m = 2 km이므로 실제 거리는 2 km이다.</div><p class="tip">▶ 축척은 지도에서의 길이 : 실제 길이입니다. 100 cm = 1 m, 1000 m = 1 km로 바꿔 줍니다.</p></div></article>
     <article class="q" data-no="10" data-ans="3" data-pts="4" data-points="4"><div class="cardhead"><span class="num">10</span><span class="meta">[4점] 7단원 02. 닮음의 활용 · 닮은 입체도형</span></div><p class="stem">닮음비가 1 : 3인 두 그릇 A, B가 있다. A에 물을 가득 채우는 데 5분이 걸린다면, 같은 수도꼭지로 B에 물을 가득 채우는 데 걸리는 시간은?</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">15분</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">45분</span></button><button type="button" class="choice" data-c="2"><span class="mark">③</span><span class="txt">60분</span></button><button type="button" class="choice correct" data-c="3"><span class="mark">④</span><span class="txt">135분</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">180분</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">④</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 닮음비가 1 : 3이면 부피의 비는 1³ : 3³ = 1 : 27이다. 같은 시간에 담기는 물의 양이 같으므로 걸리는 시간도 부피에 비례하여 5 × 27 = 135분이다.</div><p class="tip">▶ 물을 채우는 시간·무게는 부피비(닮음비의 세제곱)로 계산합니다.</p></div></article>
     <article class="q" data-no="11" data-ans="2" data-pts="5" data-points="5"><div class="cardhead"><span class="num">11</span><span class="meta">[5점] 7단원 03. 피타고라스 정리 · 삼각형의 모양 판별</span></div><p class="stem">세 변의 길이가 각각 5 cm, 6 cm, 8 cm인 삼각형은?</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">예각삼각형</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">직각삼각형</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">둔각삼각형</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">두 변의 길이가 같은 삼각형</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">삼각형을 만들 수 없다</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 가장 긴 변이 8 cm이므로 8² = 64와 5² + 6² = 25 + 36 = 61을 비교한다. 64 > 61이므로 이 삼각형은 둔각삼각형이다.</div><p class="tip">▶ 가장 긴 변 c: c² < a²+b² 예각 / c² = a²+b² 직각 / c² > a²+b² 둔각.</p></div></article>
     <article class="q" data-no="12" data-ans="1" data-pts="5" data-points="5"><div class="cardhead"><span class="num">12</span><span class="meta">[5점] 7단원 03. 피타고라스 정리 · 자주 나오는 피타고라스 수</span></div><p class="stem">세 변의 길이가 각각 7 cm, 24 cm, 25 cm인 직각삼각형의 넓이는?</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">56 cm²</span></button><button type="button" class="choice correct" data-c="1"><span class="mark">②</span><span class="txt">84 cm²</span></button><button type="button" class="choice" data-c="2"><span class="mark">③</span><span class="txt">150 cm²</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">168 cm²</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">300 cm²</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">②</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 7² + 24² = 49 + 576 = 625 = 25²이므로 빗변의 길이는 25 cm이고, 나머지 두 변 7 cm와 24 cm가 직각을 낀 두 변이다. 넓이 = (1/2) × 7 × 24 = 84 cm²이다.</div><p class="tip">▶ 7-24-25는 3-4-5, 5-12-13, 8-15-17과 함께 자주 나오는 피타고라스 수입니다.</p></div></article>
-    <article class="q" data-no="13" data-ans="2" data-pts="5" data-points="5"><div class="cardhead"><span class="num">13</span><span class="meta">[5점] 7단원 03. 피타고라스 정리 · 두 점 사이의 거리</span></div><p class="stem">좌표평면 위의 두 점 A(-3, 1), B(1, 4) 사이의 거리는?</p><figure class="figbox"><svg viewBox="0 0 309.6 226.4" width="309.6" height="226.4" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<line x1="30.0" y1="165.2" x2="279.6" y2="165.2" stroke="#8a8a8a" stroke-width="1.2"/>
-<line x1="160.0" y1="196.4" x2="160.0" y2="30.0" stroke="#8a8a8a" stroke-width="1.2"/>
-<line x1="82.0" y1="139.2" x2="186.0" y2="139.2" stroke="#17795e" stroke-width="1.4" stroke-dasharray="4 3"/>
-<line x1="186.0" y1="139.2" x2="186.0" y2="61.2" stroke="#17795e" stroke-width="1.4" stroke-dasharray="4 3"/>
-<line x1="82.0" y1="139.2" x2="186.0" y2="61.2" stroke="#0f5c46" stroke-width="2.0"/>
-<circle cx="82.0" cy="139.2" r="2.6" fill="#17795e"/>
-<circle cx="186.0" cy="61.2" r="2.6" fill="#17795e"/>
-<text x="72.0" y="153.2" class="fl" font-size="12.5" text-anchor="end">A(-3, 1)</text>
-<text x="195.0" y="52.2" class="fl" font-size="12.5" text-anchor="start">B(1, 4)</text>
-<text x="223.0" y="104.2" class="dm" font-size="11" text-anchor="start">3</text>
-<text x="132.0" y="130.2" class="dm" font-size="11" text-anchor="middle">4</text>
-<text x="151.0" y="178.2" class="dm" font-size="11" text-anchor="end">O</text>
-<text x="278.4" y="184.3" class="dm" font-size="11" text-anchor="start">x</text>
-<text x="170.5" y="31.2" class="dm" font-size="11" text-anchor="start">y</text>
+    <article class="q" data-no="13" data-ans="2" data-pts="5" data-points="5"><div class="cardhead"><span class="num">13</span><span class="meta">[5점] 7단원 03. 피타고라스 정리 · 두 점 사이의 거리</span></div><p class="stem">좌표평면 위의 두 점 A(-3, 1), B(1, 4) 사이의 거리는?</p><figure class="figbox"><svg viewBox="0 0 267.6 184.4" width="267.6" height="184.4" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<line x1="9.0" y1="144.2" x2="258.6" y2="144.2" stroke="#8a8a8a" stroke-width="1.2"/>
+<line x1="139.0" y1="175.4" x2="139.0" y2="9.0" stroke="#8a8a8a" stroke-width="1.2"/>
+<line x1="61.0" y1="118.2" x2="165.0" y2="118.2" stroke="#17795e" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="165.0" y1="118.2" x2="165.0" y2="40.2" stroke="#17795e" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="61.0" y1="118.2" x2="165.0" y2="40.2" stroke="#0f5c46" stroke-width="2.0"/>
+<circle cx="61.0" cy="118.2" r="2.6" fill="#17795e"/>
+<circle cx="165.0" cy="40.2" r="2.6" fill="#17795e"/>
+<text x="51.0" y="132.2" class="fl" font-size="12.5" text-anchor="end">A(-3, 1)</text>
+<text x="174.0" y="31.2" class="fl" font-size="12.5" text-anchor="start">B(1, 4)</text>
+<text x="202.0" y="83.2" class="dm" font-size="11" text-anchor="start">3</text>
+<text x="111.0" y="109.2" class="dm" font-size="11" text-anchor="middle">4</text>
+<text x="130.0" y="157.2" class="dm" font-size="11" text-anchor="end">O</text>
+<text x="257.4" y="163.3" class="dm" font-size="11" text-anchor="start">x</text>
+<text x="149.5" y="10.2" class="dm" font-size="11" text-anchor="start">y</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">3</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">4</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">5</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">6</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">√34</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> AB = √{(1 - (-3))² + (4 - 1)²} = √(4² + 3²) = √25 = 5이다.</div><p class="tip">▶ 두 점 사이의 거리 = √{(x₂-x₁)² + (y₂-y₁)²}. 그림처럼 직각삼각형을 만들어도 같은 값입니다.</p></div></article>
-    <article class="q" data-no="14" data-ans="0" data-pts="6" data-points="6"><div class="cardhead"><span class="num">14</span><span class="meta">[6점] 7단원 03. 피타고라스 정리 · 넓이 구하기</span></div><p class="stem">그림과 같이 AB = AC = 13 cm, BC = 10 cm인 이등변삼각형 ABC의 넓이는?</p><figure class="figbox"><svg viewBox="0 0 260.0 300.0" width="260.0" height="300.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
-<polygon points="130.0,30.0 30.0,270.0 230.0,270.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
-<line x1="130.0" y1="30.0" x2="130.0" y2="270.0" stroke="#17795e" stroke-width="1.4" stroke-dasharray="4 3"/>
-<path d="M130.0,261.0 L139.0,261.0 L139.0,270.0" fill="none" stroke="#17795e" stroke-width="1.2"/>
-<circle cx="130.0" cy="30.0" r="2.6" fill="#17795e"/>
-<circle cx="30.0" cy="270.0" r="2.6" fill="#17795e"/>
-<circle cx="230.0" cy="270.0" r="2.6" fill="#17795e"/>
-<circle cx="130.0" cy="270.0" r="2.6" fill="#17795e"/>
-<text x="130.0" y="18.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
-<text x="19.0" y="280.0" class="fl" font-size="12.5" text-anchor="end">B</text>
-<text x="241.0" y="280.0" class="fl" font-size="12.5" text-anchor="start">C</text>
-<text x="130.0" y="288.0" class="fl" font-size="12.5" text-anchor="middle">H</text>
-<text x="68.0" y="154.0" class="dm" font-size="11" text-anchor="end">13 cm</text>
-<text x="192.0" y="154.0" class="dm" font-size="11" text-anchor="start">13 cm</text>
-<line x1="30.0" y1="294.0" x2="230.0" y2="294.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="34.0" y1="298.0" x2="26.0" y2="290.0" stroke="#9db3aa" stroke-width="1"/>
-<line x1="234.0" y1="298.0" x2="226.0" y2="290.0" stroke="#9db3aa" stroke-width="1"/>
-<text x="130.0" y="309.0" class="dm" text-anchor="middle">10 cm</text>
+    <article class="q" data-no="14" data-ans="0" data-pts="6" data-points="6"><div class="cardhead"><span class="num">14</span><span class="meta">[6점] 7단원 03. 피타고라스 정리 · 넓이 구하기</span></div><p class="stem">그림과 같이 AB = AC = 13 cm, BC = 10 cm인 이등변삼각형 ABC의 넓이는?</p><figure class="figbox"><svg viewBox="0 0 240.0 310.0" width="240.0" height="310.0" class="fig" role="img" aria-label="조건에 맞게 그린 도형">
+<polygon points="120.0,21.0 20.0,261.0 220.0,261.0" fill="#eef6f2" stroke="#17795e" stroke-width="1.6"/>
+<line x1="120.0" y1="21.0" x2="120.0" y2="261.0" stroke="#17795e" stroke-width="1.4" stroke-dasharray="4 3"/>
+<path d="M120.0,252.0 L129.0,252.0 L129.0,261.0" fill="none" stroke="#17795e" stroke-width="1.2"/>
+<circle cx="120.0" cy="21.0" r="2.6" fill="#17795e"/>
+<circle cx="20.0" cy="261.0" r="2.6" fill="#17795e"/>
+<circle cx="220.0" cy="261.0" r="2.6" fill="#17795e"/>
+<circle cx="120.0" cy="261.0" r="2.6" fill="#17795e"/>
+<text x="120.0" y="9.0" class="fl" font-size="12.5" text-anchor="middle">A</text>
+<text x="9.0" y="271.0" class="fl" font-size="12.5" text-anchor="end">B</text>
+<text x="231.0" y="271.0" class="fl" font-size="12.5" text-anchor="start">C</text>
+<text x="120.0" y="279.0" class="fl" font-size="12.5" text-anchor="middle">H</text>
+<text x="58.0" y="145.0" class="dm" font-size="11" text-anchor="end">13 cm</text>
+<text x="182.0" y="145.0" class="dm" font-size="11" text-anchor="start">13 cm</text>
+<line x1="20.0" y1="285.0" x2="220.0" y2="285.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="24.0" y1="289.0" x2="16.0" y2="281.0" stroke="#9db3aa" stroke-width="1"/>
+<line x1="224.0" y1="289.0" x2="216.0" y2="281.0" stroke="#9db3aa" stroke-width="1"/>
+<text x="120.0" y="300.0" class="dm" text-anchor="middle">10 cm</text>
 </svg><figcaption>※ 조건대로 실제 길이·비율에 맞게 그린 그림</figcaption></figure><div class="choices" role="group" aria-label="선지"><button type="button" class="choice correct" data-c="0"><span class="mark">①</span><span class="txt">60 cm²</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">65 cm²</span></button><button type="button" class="choice" data-c="2"><span class="mark">③</span><span class="txt">120 cm²</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">130 cm²</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">169 cm²</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">①</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 꼭짓점 A에서 BC에 내린 수선의 발을 H라 하면 BH = 10 ÷ 2 = 5 cm이다. 직각삼각형 ABH에서 AH² = 13² - 5² = 169 - 25 = 144이므로 AH = 12 cm이다. 넓이 = (1/2) × 10 × 12 = 60 cm²이다.</div><p class="tip">▶ 이등변삼각형은 꼭짓점에서 밑변에 수선을 내려 직각삼각형 두 개로 나누는 것이 첫 단계입니다.</p></div></article>
     <article class="q" data-no="15" data-ans="2" data-pts="5" data-points="5"><div class="cardhead"><span class="num">15</span><span class="meta">[5점] 8단원 01. 경우의 수 · 숫자 카드</span></div><p class="stem">숫자 카드 0, 1, 2, 3이 각각 한 장씩 있다. 이 중 3장을 골라 한 줄로 놓아 만들 수 있는 세 자리 자연수의 개수는? (같은 카드는 한 번만 사용)</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">12개</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">16개</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">18개</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">24개</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">27개</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 백의 자리에는 0이 올 수 없으므로 1, 2, 3의 3가지, 십의 자리에는 남은 3장 중 3가지, 일의 자리에는 남은 2장 중 2가지가 온다. 따라서 3 × 3 × 2 = 18개이다.</div><p class="tip">▶ 0이 들어 있는 카드 문제는 맨 앞자리에 0이 오는 경우를 반드시 빼야 합니다.</p></div></article>
     <article class="q" data-no="16" data-ans="2" data-pts="5" data-points="5"><div class="cardhead"><span class="num">16</span><span class="meta">[5점] 8단원 01. 경우의 수 · 짝수 만들기</span></div><p class="stem">숫자 카드 1, 2, 3, 4, 5가 각각 한 장씩 있다. 이 중 3장을 골라 한 줄로 놓아 만들 수 있는 세 자리 짝수의 개수는? (같은 카드는 한 번만 사용)</p><div class="choices" role="group" aria-label="선지"><button type="button" class="choice" data-c="0"><span class="mark">①</span><span class="txt">12개</span></button><button type="button" class="choice" data-c="1"><span class="mark">②</span><span class="txt">18개</span></button><button type="button" class="choice correct" data-c="2"><span class="mark">③</span><span class="txt">24개</span></button><button type="button" class="choice" data-c="3"><span class="mark">④</span><span class="txt">30개</span></button><button type="button" class="choice" data-c="4"><span class="mark">⑤</span><span class="txt">60개</span></button></div><div class="fb"><p class="ansline">정답 <span class="cir">③</span><span class="mine"></span></p><div class="exp"><span class="lbl">해설</span> 짝수는 일의 자리가 2 또는 4일 때 만들어진다. 일의 자리가 2인 경우와 4인 경우 각각 백의 자리 4가지, 십의 자리 3가지를 고를 수 있으므로 4 × 3 = 12가지씩이다. 따라서 2 × 12 = 24개이다.</div><p class="tip">▶ 짝수는 끝자리(0, 2, 4, 6, 8)를 먼저 정하고 나머지 자리를 세는 것이 편합니다.</p></div></article>
