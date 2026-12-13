@@ -239,18 +239,19 @@ def fig_m6():
     assert close(_len(_sub(Q1, Q2)), 6) and close(_len(_sub(Q2, Q3)), 9)
     assert close(P2[1], Q2[1]) and close(P3[1], Q3[1])   # l, m, n 이 서로 평행
     top = P3[1]
-    sh = [line((0.6, top), (Q3[0] + 0.8, top)), line((0.6, P2[1]), (Q3[0] + 0.8, P2[1])),
-          line((0.6, 0), (Q3[0] + 0.8, 0)),
+    xr = Q3[0] + 2.0
+    sh = [line((0.6, top), (xr, top)), line((0.6, P2[1]), (xr, P2[1])),
+          line((0.6, 0), (xr, 0)),
           line(P1, P3), line(Q1, Q3),
           dot(P1), dot(P2), dot(P3), dot(Q1), dot(Q2), dot(Q3),
-          free((1.0, top - 0.55), "l", 0, 0, "middle", 12),
-          free((1.0, P2[1] - 0.55), "m", 0, 0, "middle", 12),
-          free((1.0, -0.55), "n", 0, 0, "middle", 12),
+          free((Q3[0] + 0.85, top + 0.45), "l", 0, 0, "start", 12),
+          free((Q3[0] + 0.85, P2[1] + 0.45), "m", 0, 0, "start", 12),
+          free((Q3[0] + 0.85, 0.45), "n", 0, 0, "start", 12),
           free(_mul(_add(P1, P2), 0.5), "4 cm", -13, 4, "end"),
           free(_mul(_add(P2, P3), 0.5), "6 cm", -13, 4, "end"),
           free(_mul(_add(Q1, Q2), 0.5), "6 cm", 13, 4, "start"),
           free(_mul(_add(Q2, Q3), 0.5), "x cm", 13, 4, "start")]
-    return render_fig(sh, 12)
+    return render_fig(sh, 12, pad=14)
 
 
 def fig_m7():
