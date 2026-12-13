@@ -381,7 +381,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
         </div>
       </div>
       <div class="hero-tags">
-        <span class="hero-tag" id="ddayTag">🎀 기말고사 12/14(월)~16(수)</span>
+        <span class="hero-tag" id="ddayTag">🎀 기말 12/14~16</span>
         <a class="hero-tag sheet" href="https://purejjihye7-collab.github.io/dh2-quiz/" target="_blank" rel="noopener">📝 웹시험지 풀기 1차</a>
         <a class="hero-tag sheet2" href="https://purejjihye7-collab.github.io/dh2-quiz/dh2-2/" target="_blank" rel="noopener">📝 웹시험지 풀기 2차</a>
         <a class="hero-tag sum" id="openSumAll" href="summary.html" target="_blank" rel="noopener">📖 과목별 요점정리</a>
@@ -1032,7 +1032,7 @@ noscript{display:block;margin:14px;padding:12px;border-radius:12px;border:2px so
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var diff = Math.round((t - today.getTime()) / 86400000);
     var tag = (diff > 0) ? "D-" + diff : (diff === 0 ? "오늘 첫 시험!" : "시험 기간");
-    el.ddayTag.textContent = "🎀 기말고사 " + tag + " · 12/14(월)~16(수)";
+    el.ddayTag.textContent = "🎀 기말 " + tag + " · 12/14~16";
   }
 
   /* ---------- 시작 ---------- */
