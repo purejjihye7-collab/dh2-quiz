@@ -771,7 +771,7 @@ CSS_EXTRA = """
 
 def main():
     ref = open(REF, encoding="utf-8").read()
-    css = re.search(r"<style>(.*?)</style>", ref, re.S).group(1)
+    css = max(re.findall(r"<style>(.*?)</style>", ref, re.S), key=len)
     js = re.search(r"<script>(.*?)</script>\s*</body>", ref, re.S).group(1)
 
     js = js.replace("gaun1_v2_quiz_2026_11", "dh2_v2_2cha_state")
