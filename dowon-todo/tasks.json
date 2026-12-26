@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:17:00+09:00",
+  "updatedAt": "2026-12-26T19:37:00+09:00",
   "tasks": [
     {
       "id": "omega-science-1031",
@@ -61,48 +61,15 @@
       "ts": 1797001200002
     },
     {
-      "id": "woongjin-english-hw-1214",
-      "title": "웅진영어 숙제",
-      "category": "영어",
-      "note": "월·수·금 등원",
-      "addedAt": "2026-12-12",
+      "id": "omega-science-1226",
+      "title": "오메가 과학 보강 영상 (12/26 토)",
+      "category": "과학",
+      "note": "영상 링크 대기 중",
+      "addedAt": "2026-12-26",
       "done": false,
       "priority": "normal",
-      "due": "2026-12-14",
-      "ts": 1797041220000
-    },
-    {
-      "id": "onetop-math-hw-1215",
-      "title": "원탑수학 숙제",
-      "category": "수학",
-      "note": "화·목·토 등원",
-      "addedAt": "2026-12-12",
-      "done": false,
-      "priority": "normal",
-      "due": "2026-12-15",
-      "ts": 1797041220000
-    },
-    {
-      "id": "clean-desk-1212",
-      "title": "책상 치우기",
-      "category": "생활",
-      "note": "",
-      "addedAt": "2026-12-12",
-      "done": false,
-      "priority": "urgent",
-      "due": "2026-12-12",
-      "ts": 1797041300001
-    },
-    {
-      "id": "make-bed-1212",
-      "title": "침대 정리",
-      "category": "생활",
-      "note": "",
-      "addedAt": "2026-12-12",
-      "done": false,
-      "priority": "urgent",
-      "due": "2026-12-12",
-      "ts": 1797041300002
+      "due": "",
+      "ts": 1798281441224
     }
   ]
 }
