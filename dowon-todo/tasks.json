@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T19:37:00+09:00",
+  "updatedAt": "2026-12-26T19:38:00+09:00",
   "tasks": [
     {
       "id": "omega-science-1031",
@@ -70,6 +70,28 @@
       "priority": "normal",
       "due": "",
       "ts": 1798281441224
+    },
+    {
+      "id": "woongjin-english-hw-1228",
+      "title": "웅진영어 숙제",
+      "category": "영어",
+      "note": "월·수·금 등원",
+      "addedAt": "2026-12-26",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-28",
+      "ts": 1798281523483
+    },
+    {
+      "id": "onetop-math-hw-1229",
+      "title": "원탑수학 숙제",
+      "category": "수학",
+      "note": "화·목·토 등원",
+      "addedAt": "2026-12-26",
+      "done": false,
+      "priority": "normal",
+      "due": "2026-12-29",
+      "ts": 1798281523483
     }
   ]
 }
