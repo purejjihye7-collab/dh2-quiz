@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T00:12:00+09:00",
+  "updatedAt": "2027-01-01T00:09:32+09:00",
   "tasks": [
     {
       "id": "omega-science-1031",
@@ -83,15 +83,15 @@
       "ts": 1798643561903
     },
     {
-      "id": "onetop-math-hw-1231",
+      "id": "onetop-math-hw-0102",
       "title": "원탑수학 숙제",
       "category": "수학",
       "note": "화·목·토 등원",
-      "addedAt": "2026-12-30",
+      "addedAt": "2027-01-01",
       "done": false,
       "priority": "normal",
-      "due": "2026-12-31",
-      "ts": 1798557341948
+      "due": "2027-01-02",
+      "ts": 1798729772053
     }
   ]
 }
